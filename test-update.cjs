@@ -4,7 +4,7 @@ const caches={open:async k=>{if(!store.has(k))store.set(k,new Map());const m=sto
 store.set('deck-test-beta33',new Map());store.set('deck-beta32',new Map());
 vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{URL,Request,caches,fetch:async r=>'network:'+r.url,self:{registration:{scope},clients:{claim:async()=>{claimed=true}},addEventListener:(k,f)=>events[k]=f}});
 const fire=(k,extra={})=>new Promise((resolve,reject)=>events[k]({...extra,waitUntil:p=>Promise.resolve(p).then(resolve,reject),respondWith:p=>Promise.resolve(p).then(resolve,reject)}));
-fail=true;await assert.rejects(fire('install'));assert(store.has('deck-test-beta33'));assert(!store.has('deck-test-beta33-lot3'));
+fail=true;await assert.rejects(fire('install'));assert(store.has('deck-test-beta33'));assert(!store.has('deck-test-beta34'));
 fail=false;await fire('install');assert(store.has('deck-test-beta33'));assert(!claimed);await fire('activate');assert(!store.has('deck-test-beta33'));assert(store.has('deck-beta32'));assert(claimed);
 for(const url of [scope,scope+'index.html'])assert.equal(await fire('fetch',{request:{url,method:'GET',mode:'navigate'}}),'cached:'+scope+'index.html');
 assert.equal(await fire('fetch',{request:{url:scope+'app.js',method:'GET',mode:'cors'}}),'cached:'+scope+'app.js');
