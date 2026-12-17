@@ -1,0 +1,41 @@
+LE DECK TEST — BÊTA 35 · VALIDATION IPHONE
+Répondre OK / Défaut / Non testé ; décrire les anomalies visibles.
+
+INSTALLATION
+[ ] Réglages : Deck Test — bêta 35.
+[ ] Missions, XP, historique, réglages et choix de palette précédents conservés.
+[ ] Même lien et raccourci (aucun nouvel import nécessaire sur la même installation).
+[ ] Mode hors ligne après chargement et relance.
+
+ACCUEIL ET NAVIGATION
+[ ] Nouveau titre et score : lisibilité, harmonie, jauge exacte.
+[ ] Boutons catégories espacés, huit palettes toujours accessibles.
+[ ] Statistiques et réglages accessibles ; retour en bas, de même couleur partout ; pas de bouton maison.
+[ ] Finir une tâche vert, Modifier bleu, Supprimer rouge, Options dorées.
+[ ] Avec une carte urgente, braises distinctes et halo sur le bouton de sa catégorie.
+
+LISTES
+[ ] Aucun bouton Consulter ; toucher une ligne ouvre sa grande carte.
+[ ] Finir une tâche permet une sélection, confirmation accessible sans chevauchement avec le menu bas.
+[ ] Les classiques ivoire, récurrentes or et chantiers polychromes sont immédiatement identifiables.
+[ ] Le texte Chantiers et ses lignes changent de couleur (shader B).
+[ ] Les lignes urgentes ont de vraies braises ; texte et XP restent lisibles.
+
+CRÉATION ET GRANDES CARTES
+[ ] Création harmonisée, titre à portée du pouce ; options, dictée, clavier et critères utilisables.
+[ ] La révélation attend un toucher volontaire.
+[ ] Illustration, enseignes, ornements, proportions inchangés ; aucun chevauchement.
+[ ] Ivoire sans effet de base. Or : scintillement ponctuel (observer au moins 5 secondes).
+[ ] Polychrome B vraiment animé.
+[ ] Urgence : halo + braises sur grande carte.
+
+ANIMATIONS / AUDIO
+[ ] Accomplissement : la carte est encore présente avant la dissolution, puis devient des fragments lumineux.
+[ ] Particules absorbées par le compteur ; XP affichés et persistés exactement une fois.
+[ ] Suppression : la carte brûle progressivement sur place ; elle ne disparaît pas avant l'effet.
+[ ] Suppression ne crédite aucun XP.
+[ ] Sons, musique Casino hypnotique, volume et atténuation musicale restent corrects.
+[ ] Animations désactivées : aucune animation obligatoire ; accomplissement et suppression fonctionnent.
+
+NB : tester de préférence sur des missions fictives créées pour le test, pas sur des missions utiles.
+La validation esthétique finale et Safari physique appartiennent à Guillaume.

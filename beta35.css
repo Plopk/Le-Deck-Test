@@ -1,0 +1,94 @@
+/* Beta 35 — GUI only, retains DeckPixel card geometry. */
+body[data-theme=custom]{--return35:#46565e;--positive35:#23845e;--edit35:#275d9c;--delete35:#b63e39;--option35:#956a22;--gold35:#f7d37c}
+body[data-view=home] header h1 .brand35,header h1 .brand35{display:block!important;color:#f7ecd5;font:950 clamp(30px,10vw,43px)/1.07 system-ui,sans-serif;letter-spacing:-1.6px;text-shadow:0 2px #ad8b54,0 4px #473528,0 6px #131718;text-align:center}
+body:not([data-view=home]) header h1 .brand35{font-size:27px}
+body[data-theme=custom] #back{display:none!important}
+body[data-view=home] .read23{justify-content:center;gap:12px}
+body[data-theme=custom] .home-stats.score35,body[data-theme=custom][data-view=home] #main .score35,.card20>.home-stats.score35{display:grid!important;grid-template-columns:1fr;gap:8px;padding:8px!important;background:#151c1e!important;border:2px solid #53615b!important;border-radius:9px!important;box-shadow:0 4px #101517!important;min-height:0!important;flex:0 0 auto!important;text-align:left!important;width:100%!important}
+.score-head35{display:grid;grid-template-columns:1.35fr 1fr;gap:7px;min-width:0}
+.score-cell35{border-radius:5px;background:#303b38;box-shadow:inset 0 2px #4c5650,0 2px #0f1414;padding:9px 10px 8px;display:grid;gap:3px;min-width:0}
+.score-cell35.target35{background:#383633;box-shadow:inset 0 2px #4f4841,0 2px #0f1414}
+.score35 .score-cell35 small{font:800 10px/1.2 system-ui!important;letter-spacing:.5px;color:#d9d9c8!important;white-space:nowrap;margin:0!important}
+.score35 .score-cell35 b,.score35 .score-cell35 strong{font:900 clamp(24px,8vw,33px)/1.1 ui-monospace,monospace!important;color:#f7d37c!important;text-shadow:0 2px #6b522a!important;letter-spacing:-1.5px;max-width:100%;overflow-wrap:anywhere}
+.score35 .score-cell35.target35 strong{color:#f2e7d4!important;text-shadow:0 2px #51443b!important}
+body[data-theme=custom] .score35 .daily-track{width:100%!important;height:19px!important;border:0!important;border-radius:4px;box-shadow:inset 0 2px #0b1111;background:#2c3333!important;margin:0!important;overflow:hidden}
+body[data-theme=custom] .score35 .daily-track i{height:100%;display:block;background:linear-gradient(#ffedaa 0 16%,#e0b15b 16% 79%,#a87a31 79%)!important;border-radius:3px;box-shadow:2px 0 #fbe0a0;animation:none!important;transition:width .12s linear}
+.score-foot35{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font:600 12px/1.25 system-ui;color:#c5c7be;padding:3px 4px 2px}
+.score35.goal-gold{border-color:#e4bb68!important}
+body[data-theme=custom] .score35.goal-gold .daily-track i{background:linear-gradient(#fff5c3 0 16%,#eec66c 16% 79%,#a87a31 79%)!important}
+body[data-theme=custom]:not([data-view=home]) nav{display:grid!important;grid-template-columns:1.25fr 1fr 1fr;gap:10px!important;max-width:480px;margin:auto;height:auto!important;padding:8px 12px max(12px,env(safe-area-inset-bottom))!important;background:#242d2f!important;border-top:1px solid #52605e!important;z-index:10}
+body[data-theme=custom]:not([data-view=home]) nav button,body[data-theme=custom]:not([data-view=home]) nav #back34{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:auto!important;min-height:56px!important;width:100%!important;min-width:0!important;border:0!important;border-radius:7px!important;box-shadow:0 4px #101719!important;padding:5px 8px!important;font:750 13px/1.15 system-ui!important;color:#fff!important;text-shadow:0 1px #0005}
+body[data-theme=custom]:not([data-view=home]) nav #back34{flex-direction:row;gap:8px;font-size:15px!important}
+nav #back34 span:first-child{font-size:23px}
+nav svg{width:20px!important;height:20px!important}
+body[data-theme=custom][data-button-palette] :is(#back34,#back,#close,#cancel-select),body[data-theme=custom][data-button-palette] .create27 #close{background:var(--return35)!important;color:white!important}
+body[data-theme=custom][data-button-palette] :is(#add,#done,#finish,#select,#confirm,#submit),body[data-theme=custom][data-button-palette] .create27 #submit{background:var(--positive35)!important;color:white!important}
+body[data-theme=custom][data-button-palette] :is(#edit,#stats,#stats23){background:var(--edit35)!important;color:white!important}
+body[data-theme=custom][data-button-palette] #delete{background:var(--delete35)!important;color:white!important}
+body[data-theme=custom][data-button-palette] :is(#settings,#options23,.options35){background:var(--option35)!important;color:white!important}
+body[data-view=list] #main{padding-bottom:100px!important}
+body[data-view=list] #main>.actions{margin:8px 0 14px;display:grid;grid-template-columns:1fr;gap:10px}
+body[data-view=list] #select{width:100%}
+body[data-view=list][data-theme=custom] .line{height:auto!important;min-height:62px!important;gap:8px;padding:8px 12px!important;margin:9px 0!important;position:relative;overflow:hidden;border:1px solid #a68f6e!important;border-left-width:4px!important;border-radius:7px!important;box-shadow:0 3px #111719!important;color:#2f2c29!important}
+body[data-view=list][data-theme=custom] .line button[data-card]{min-height:44px!important;height:auto!important;max-height:none!important;background:transparent!important;color:inherit!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.25!important;font:700 14px/1.25 system-ui!important;z-index:2;min-width:0;flex:1}
+body[data-view=list][data-theme=custom] .line .rowxp,body[data-view=list][data-theme=custom] .line small{color:inherit!important;position:relative;z-index:2}
+body[data-view=list][data-theme=custom] .line>span:not(.embers35),body[data-view=list][data-theme=custom] .line>input{position:relative;z-index:2}
+body[data-view=list][data-theme=custom] .line input[type=checkbox]{clip-path:none;appearance:auto;width:24px!important;height:24px!important;min-width:24px;min-height:24px;padding:0!important;margin:0;accent-color:#23845e}
+body[data-view=list][data-theme=custom][data-category34=classic] .line:not(.locked){background:linear-gradient(120deg,#eee0c6,#f2e8cf)!important;border-left-color:#bca07a!important}
+body[data-view=list][data-theme=custom][data-category34=permanent] .line:not(.locked){background:linear-gradient(125deg,#d9af55,#f5d894 52%,#d3a344)!important;border-left-color:#b98d34!important}
+body[data-view=list][data-theme=custom][data-category34=major] .line:not(.locked){background:#d6a5a9 linear-gradient(#ffffff44,#ffffff18)!important;background-image:linear-gradient(#ffffff44,#ffffff18),var(--poly35,linear-gradient(#d6a5a9,#d6a5a9))!important;background-size:100% 100%!important;border-left-color:#bc8ba4!important}
+body[data-view=list][data-theme=custom] .line.locked{background:#424b4c!important;color:#e3e1d8!important;border-color:#687371!important}
+body[data-view=list][data-theme=custom][data-category34=major] .category-banner{background:#252e30!important;border-color:#ad90a1!important;animation:none!important}
+body[data-view=list][data-category34=major] .category-text35{color:#f1cadc;background-image:var(--poly35,linear-gradient(#f1cadc,#f1cadc));background-size:100% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:brightness(1.12);font-weight:900}
+@supports not ((background-clip:text) or (-webkit-background-clip:text)){body[data-view=list][data-category34=major] .category-text35{color:#f1cadc;-webkit-text-fill-color:#f1cadc}}
+body[data-view=list] .line.urgent:after{display:none}
+body[data-view=list] .line.urgent .rowxp{margin-right:0}
+.hd-card[data-material=major] .hd-surface{background:#d6a5a9!important;background-image:var(--poly35,linear-gradient(#d6a5a9,#d6a5a9))!important;background-size:100% 100%!important;image-rendering:pixelated;animation:none!important}
+/* Keep ivory still, preserve the original gold surface and apply the approved rare glint. */
+.hd-card[data-material=classic] .hd-surface{animation:none!important}
+.hd-card .spark34{display:none!important}
+.gold35{display:block;position:absolute;z-index:5;pointer-events:none;width:15px;height:15px;top:24%;left:81%;opacity:0;filter:drop-shadow(0 0 3px #fff3a0)}
+.gold35::before,.gold35::after{content:"";position:absolute;background:#fff9de}
+.gold35::before{width:3px;height:15px;left:6px;top:0;clip-path:polygon(50% 0,100% 40%,100% 60%,50% 100%,0 60%,0 40%)}
+.gold35::after{height:3px;width:15px;top:6px;left:0;clip-path:polygon(0 50%,40% 0,60% 0,100% 50%,60% 100%,40% 100%)}
+.gold35.second{left:16%;top:77%}
+.motion-on .hd-card[data-material=permanent] .gold35{animation:goldSpark35 4.8s steps(9,end) infinite!important}
+.motion-on .hd-card[data-material=permanent] .gold35.second{animation-delay:2.4s!important}
+@keyframes goldSpark35{0%,100%,18%{opacity:0;transform:scale(.3)}8%{opacity:1;transform:scale(1)}13%{opacity:.5;transform:scale(.7)}}
+/* Urgency: animated discrete pixels along the edges, with an amber border. */
+.urgent35{position:relative;outline:1px solid #ff9a4c!important;outline-offset:-2px;box-shadow:inset 0 0 12px #fb67234d,0 0 8px #f6743b80!important}
+.urgent35.heat34::before{opacity:.6!important;animation:none!important;border-color:#ff9b53!important}
+.hd-card.urgent35 .hd-urgent::after{display:none!important}
+.embers35{display:block;position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:4}
+.embers35 i{position:absolute;background:#ffb54d;box-shadow:0 0 3px #ff7b32;width:var(--sz);height:var(--sz);left:var(--x);top:var(--y);opacity:.65}
+.embers35 i:nth-child(3n){background:#fff0a5}
+.embers35 i:nth-child(3n+1){background:#ef602e}
+.motion-on .embers35 i{animation:embersRise35 var(--t) var(--d) linear infinite!important}
+@keyframes embersRise35{0%{opacity:0;transform:translate(0,7px)}20%{opacity:.95}65%{opacity:.75}100%{opacity:0;transform:translate(var(--dx),-26px)}}
+.category23.urgent35>span:not(.embers35),.category23.urgent35>b{position:relative;z-index:5}
+.category23 .embers35{position:absolute!important;z-index:3!important}
+body:not(.motion-on) .gold35{display:none!important}
+body:not(.motion-on) .embers35 i{animation:none!important}
+@media(prefers-reduced-motion:reduce){.gold35,.embers35{animation:none!important}.gold35{display:none!important}.embers35 i{animation:none!important}}
+/* Creation: subdued material panels, with a warm neutral illustration well. */
+body[data-theme=custom] .create27 .panel27,body[data-theme=custom] .create27 details,body[data-theme=custom] .create27 .preview27{background:#303b3c!important;border:1px solid #64716d!important;color:#f1e7d2!important;box-shadow:0 3px #101719!important}
+body[data-theme=custom] .create27 label,body[data-theme=custom] .create27 h3,body[data-theme=custom] .create27 summary{color:#f1e7d2!important}
+body[data-theme=custom] .create27 input:not([type=checkbox]),body[data-theme=custom] .create27 select,body[data-theme=custom] .create27 textarea{background:#1b2527!important;color:#f3ead7!important;border:1px solid #65746e!important}
+body[data-theme=custom] .create27 #artpreview{background:#303b3c!important;color:#f1e7d2!important}
+body[data-theme=custom] .create27 #artpreview .preview17 small{color:#ddd3bf!important}
+body[data-theme=custom] .create27 .title34{padding:9px!important}
+body[data-theme=custom] .create27 .choices27 button{color:#fff!important;border-radius:6px!important}
+body[data-theme=custom] .edit35 label{color:#f1e7d2!important}
+/* Both effects use a visibly present, independent DOM copy — never an empty replacement. */
+.effect-running35 .effect-copy35{position:fixed!important;z-index:998!important;display:grid!important;box-sizing:border-box!important;margin:0!important;transform:none!important;translate:none!important;scale:none!important;opacity:1!important;visibility:visible!important;pointer-events:none!important;animation:none!important;max-width:none!important;max-height:none!important;min-height:0!important;transition:none!important}
+.effect-running35 .effect-copy35 .gold35,.effect-running35 .effect-copy35 .embers35,.effect-running35 .effect-copy35::before{display:none!important}
+.effect-running35 .effect-original35{visibility:hidden!important}
+.effect-running35 .fx20{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:999!important;image-rendering:pixelated!important;pointer-events:none}
+.effect-running35 .score35{position:relative}
+@media(max-width:350px){.score-cell35{padding:8px 5px}.score35 .score-cell35 b,.score35 .score-cell35 strong{font-size:25px!important}.score35 .score-cell35 small{font-size:9px!important}body[data-theme=custom]:not([data-view=home]) nav{gap:7px!important;padding-left:8px!important;padding-right:8px!important}}
+body[data-view=list] .selection-bar{bottom:calc(80px + env(safe-area-inset-bottom));z-index:5;gap:10px;padding:8px;background:#242d2f;border:1px solid #53615b;border-radius:8px}
+body[data-view=list] .selection-bar button{min-width:0;white-space:normal!important;overflow-wrap:anywhere}
+/* Maintain original card depth while adding the approved urgent halo on each surface. */
+.hd-card.mission.urgent35{box-shadow:0 5px #6d6070,0 12px 25px #080a1577,inset 0 0 12px #fb67234d,0 0 9px #f6743b90!important}
+body[data-view=list][data-theme=custom] .line.urgent35{box-shadow:0 3px #111719,inset 0 0 10px #fb67234d,0 0 7px #f6743b80!important}
+body[data-theme=custom][data-button-palette] button.category23.urgent35{box-shadow:0 4px #142b35,inset 0 0 12px #fb67234d,0 0 8px #f6743b80!important}
