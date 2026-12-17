@@ -1,0 +1,11 @@
+{
+  "name": "deck-qa",
+  "private": true,
+  "scripts": {
+    "test": "node test-rules.cjs && node test.mjs && node test-audit.cjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}

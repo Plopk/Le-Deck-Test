@@ -1,0 +1,17 @@
+# Contrôle qualité
+Statuts : réussi uniquement si exécuté ; échec si assertion échoue ; non exécuté sinon. Un test injectant HTML ne valide ni navigation réelle, ni cache, ni persistance.
+## Exécution locale 17 décembre 2026
+- Bêta 32 : node test-rules.cjs réussi ; node test.mjs réussi (127 matrices).
+- Nouveau workflow et tests HTTP Chromium/WebKit : non exécutés dans GitHub Actions.
+## Critères permanents
+Navigation réelle HTTP, ressources sans 404, aucune exception JS, trois catégories, huit palettes, création et consultation, XP et suppression, rechargement et migration sans perte, cache service worker et hors ligne, cibles tactiles, boutons séparés et texte non tronqué, carte sans collision CB/ornements, révélation jusqu'au toucher, animations et audio déclenchés, shaders réellement compilés. Captures avant/après sur mêmes données et viewport, traces en cas d'échec. Les tests initiaux ne couvrent qu'une partie de ces critères ; compléter avant validation stable. WebKit Linux ne remplace pas Safari iPhone réel ; qualité sonore et artistique nécessitent validation humaine. Ne pas transformer les anomalies de bêta 32 en attentes validées.
+
+## Audit complémentaire
+48 assertions Node supplémentaires exécutées avec succès (test-audit.cjs). 127 matrices de glyphes, non 127 scénarios métier. 97 ressources uniques du cache présentes. Nouveau test navigateur accomplissement/XP et ciblage de mission : non exécutés. CI précédente verte signalée par Guillaume ; Safari physique non testé.
+
+## Bêta 33 lot 1
+npm test réussi (règles, 127 matrices, 48 assertions), syntaxe app.js, sw.js et qa.spec.cjs réussie. Chromium lancé mais navigation HTTP bloquée ERR_BLOCKED_BY_ADMINISTRATOR. Pas de capture après modification ni validation visuelle. Tests CI adaptés à la révélation persistante, non exécutés ici.
+
+
+### Déploiement test séparé
+Copie réservée au dépôt Le-Deck-Test. Clés localStorage deck-test-* et cache deck-test-beta33 ; ne jamais fusionner cette copie dans main. Même origine GitHub Pages : séparation logique, non frontière de sécurité. Tests navigateur et coexistence iPhone à vérifier.

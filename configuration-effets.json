@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "settings": [
+    {
+      "effect": 3,
+      "target": 0,
+      "values": [
+        0.5,
+        94,
+        82,
+        2,
+        "#ffe2a0"
+      ]
+    },
+    {
+      "effect": 4,
+      "target": 1,
+      "values": [
+        1,
+        27,
+        71,
+        7,
+        "#fffddd"
+      ]
+    },
+    {
+      "effect": 0,
+      "target": 1,
+      "values": [
+        1.5,
+        100,
+        100,
+        6,
+        "#ff7b32"
+      ]
+    },
+    {
+      "effect": 1,
+      "target": 2,
+      "values": [
+        1.1,
+        53,
+        43,
+        4,
+        "#ff5127"
+      ]
+    },
+    {
+      "effect": 0,
+      "target": 1,
+      "values": [
+        1.5,
+        88,
+        93,
+        6,
+        "#ffd775"
+      ]
+    }
+  ],
+  "cards": {
+    "width": 92,
+    "radius": 5,
+    "edge": 3,
+    "step": 2.9,
+    "layers": 7,
+    "tilt": 16,
+    "depth": 800,
+    "elastic": 29,
+    "inertia": 57,
+    "lift": 4,
+    "resolution": 65,
+    "ratio": 135,
+    "filter": 0,
+    "zoom": 100,
+    "contrast": 59,
+    "grain": 16,
+    "bevel": 1,
+    "outline": 1,
+    "ornament": 0,
+    "shadow": 22,
+    "ink": 81,
+    "pattern": 0,
+    "light": 53,
+    "spacing": 2,
+    "classicColor": "#f2e8cf",
+    "permanentColor": "#e8b94f",
+    "majorColor": "#d6a5a9",
+    "materials": [
+      {
+        "mode": 0,
+        "values": [
+          0.68,
+          1.27,
+          0.65,
+          1,
+          0.6
+        ]
+      },
+      {
+        "mode": 5,
+        "values": [
+          0.62,
+          1.44,
+          0.75,
+          0.44,
+          0.38
+        ]
+      },
+      {
+        "mode": 3,
+        "values": [
+          0.29,
+          0.7,
+          0.7,
+          0.72,
+          0.46
+        ]
+      }
+    ]
+  }
+}

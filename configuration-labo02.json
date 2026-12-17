@@ -1,0 +1,51 @@
+{
+  "labo": 2,
+  "configuration": {
+    "style": "Casino",
+    "material": "Ivoire",
+    "base": "#bba67e",
+    "top": "#f2dfb6",
+    "edge": "#b18a46",
+    "ink": "#30251b",
+    "shadow": "#17222d",
+    "border": "Double",
+    "ornament": "Oui",
+    "relief": "6",
+    "radius": "8",
+    "thickness": "3",
+    "height": "64",
+    "size": "23",
+    "spacing": "0",
+    "icon": "Sans",
+    "hover": "Aucun",
+    "amplitude": "6",
+    "press": "Élastique",
+    "duration": "98",
+    "harm": "Principaux / secondaires"
+  },
+  "favorites": {
+    "Boutons 1": {
+      "style": "Casino",
+      "material": "Ivoire",
+      "base": "#bba67e",
+      "top": "#f2dfb6",
+      "edge": "#b18a46",
+      "ink": "#30251b",
+      "shadow": "#17222d",
+      "border": "Double",
+      "ornament": "Oui",
+      "relief": "6",
+      "radius": "8",
+      "thickness": "3",
+      "height": "64",
+      "size": "23",
+      "spacing": "0",
+      "icon": "Sans",
+      "hover": "Aucun",
+      "amplitude": "6",
+      "press": "Élastique",
+      "duration": "98",
+      "harm": "Principaux / secondaires"
+    }
+  }
+}

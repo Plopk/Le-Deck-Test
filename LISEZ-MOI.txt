@@ -1,0 +1,5 @@
+BÊTA 18 — version de travail (voir DECK_REFERENCE.md pour les limites). Exporter les données avant déploiement.
+LE DECK — BÊTA 17
+Extraire tous les fichiers à la racine du dépôt GitHub Pages. Exporter le JSON avant mise à jour. Sur la même origine, la clé de stockage bêta 16 est conservée. Sur un nouveau dépôt, importer le JSON. Voir DECK_REFERENCE.md pour les changements et limites.
+
+Bêta 17 v2 : extraire à la racine GitHub Pages. Exporter les missions avant mise à jour. Laboratoire : deux studios indépendants.

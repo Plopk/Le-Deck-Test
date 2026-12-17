@@ -1,0 +1,3 @@
+/* Production UI: no laboratory routes exposed. Existing card engine untouched. */
+const settings24=settings;settings=function(){settings24();const main=$('main');const h=Array.from(main.querySelectorAll('h3')).find(x=>x.textContent==='Illustrations');if(h){const search=$('artsearch'),library=main.querySelector('.art-library');const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Bibliothèque des illustrations';details.append(summary,search,library);h.replaceWith(details)}};
+const render24=render;render=function(){render24();if(view==='home'){const total=document.querySelector('.total23');if(total)total.querySelector('span').textContent='Missions restantes';}};render();

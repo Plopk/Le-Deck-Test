@@ -1,0 +1,5 @@
+LE DECK — BÊTA 16
+Publier tous les fichiers extraits à la racine d'un nouveau dépôt GitHub le-deck-beta-16, puis Settings > Pages > Deploy from a branch > main / (root).
+Cette bêta utilise une nouvelle clé locale deck-v2-beta16. Exporter une sauvegarde de la version précédente et l'importer si souhaité. Aucune donnée personnelle incluse.
+Réglages > Trois piles de test illimitées : 4 cartes fictives par catégorie, renouvelées après validation complète ou suppression. XP et historique de test en mémoire uniquement. Quitter ou toucher Réglages pour revenir au vrai Deck. Réinitialiser pour rejouer l'objectif quotidien. Les tests ne sont pas sauvegardés.
+Hibou : sprite original, calques indépendants yeux, bec, aile et livre. Six animations CSS distinctes, particules, respiration, clignements et dialogue synchronisé. Les ailes et le livre utilisent des découpes du sprite original, pas des dessins de poses entièrement nouveaux. Voix et bruitages temporaires. Rendu iPhone et qualité visuelle des calques à vérifier. Interpréteur avancé non intégré.

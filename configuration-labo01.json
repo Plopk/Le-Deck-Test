@@ -1,0 +1,21 @@
+{
+  "labo": 1,
+  "configuration": {
+    "base": "#1d1a24",
+    "accent": "#0227a8",
+    "light": "#be2e18",
+    "speed": "94",
+    "scale": "79",
+    "pixel": "8",
+    "grain": "40",
+    "brightness": "50",
+    "contrast": "44",
+    "sat": "58",
+    "glow": "0",
+    "vignette": "0",
+    "pattern": "swirl",
+    "motion": "drift",
+    "depth": "1"
+  },
+  "favorites": {}
+}

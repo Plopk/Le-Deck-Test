@@ -1,0 +1,9 @@
+/* Only existing interface buttons, never the mission face. */
+body[data-theme=custom][data-button-palette] button.category23[data-group=classic],body[data-theme=custom][data-button-palette] button.category23[data-group=classical],body[data-theme=custom][data-button-palette] button.category23:first-child{background:var(--b28-classic)!important}
+body[data-theme=custom][data-button-palette] button.category23[data-group=permanent]{background:var(--b28-recurring)!important}
+body[data-theme=custom][data-button-palette] button.category23[data-group=major]{background:var(--b28-major)!important}
+body[data-theme=custom][data-button-palette] #add,body[data-theme=custom][data-button-palette] .create27 #submit{background:var(--b28-action)!important}
+body[data-theme=custom][data-button-palette] #stats23{background:var(--b28-classic)!important}
+body[data-theme=custom][data-button-palette] #options23,body[data-theme=custom][data-button-palette] .create27 #close{background:var(--b28-neutral)!important}
+body[data-theme=custom][data-button-palette] .create27 #dictate,body[data-theme=custom][data-button-palette] .create27 .choices27 button[aria-pressed=true]{background:var(--b28-classic)!important}
+.palette28{display:grid;gap:8px;padding:12px;background:#374244;border-radius:8px}.palette28 h3,.palette28 p{margin:0}.palette28 p{font-size:13px}.palette28 .paletteChoice28{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#263437!important}.palette28 .paletteChoice28[aria-pressed=true]{outline:3px solid #f3b958;outline-offset:-3px}.swatches28{display:flex;gap:4px}.swatches28 i{width:24px;height:24px;border-radius:4px;border:1px solid #ffffff55}
