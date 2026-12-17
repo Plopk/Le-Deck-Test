@@ -4,3 +4,7 @@ Référence graphique : bêta 32, audit à effectuer. Préserver illustrations, 
 Logo statique provisoirement validé : lettres ivoire à extrusion rouge sombre, cinq cartes derrière, flammes à gauche, cible ivoire, roue acier damassé, briques irisées, dissolution dorée à droite. Sans hibou ni coche verte. Animation du logo abandonnée. Fichier définitif et transparence à confirmer avant intégration.
 
 Lot 33 candidat : catégories de création en colonne, panneaux non comprimés, carte à dimensions intrinsèques, actions espacées de 12 CSS px. Choix de disposition provisoire à vérifier visuellement.
+
+
+## Deck Test — update1
+Update1 : aucun changement graphique.

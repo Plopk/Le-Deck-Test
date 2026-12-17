@@ -11,3 +11,7 @@
 - Verrouillage npm à produire ; ne pas déclarer reproductibilité acquise.
 
 Lot 33 candidat : révélation et espacements modifiés, validation en attente. Logo, thèmes complets, icône iPhone, collisions CB/ornements, fond WebKit et verrouillage npm restent ouverts.
+
+
+## Deck Test — update1
+Update1 : vérifier première mise à jour iPhone et CI ; lot graphique 2 non commencé.

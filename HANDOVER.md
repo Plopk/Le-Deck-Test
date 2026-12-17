@@ -31,3 +31,7 @@ Candidat local lot 1 : app.js, beta27.css, sw.js, qa.spec.cjs modifiés. npm tes
 
 ### Déploiement test séparé
 Copie réservée au dépôt Le-Deck-Test. Clés localStorage deck-test-* et cache deck-test-beta33 ; ne jamais fusionner cette copie dans main. Même origine GitHub Pages : séparation logique, non frontière de sécurité. Tests navigateur et coexistence iPhone à vérifier.
+
+
+## Deck Test — update1
+Base exacte : Le-Deck-Test.rar, 131 CRC identiques au ZIP Test. Guillaume a importé sa sauvegarde et confirmé la persistance après relance. Candidat update1 : cache uniquement ; déployer sur Le-Deck-Test/main, vérifier données et réouverture. Lot graphique 2 en attente.

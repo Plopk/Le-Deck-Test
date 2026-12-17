@@ -8,3 +8,7 @@ Ajout de 48 assertions métier, ciblage explicite de la mission et scénario XP 
 
 ## Bêta 33 — lot 1, candidat non validé
 Révélation persistante jusqu'au toucher ou activation clavier ; ajustements de défilement, catégories sur une colonne, carte non comprimée et commandes espacées. Cache beta33 et suit0.svg ajouté. Tests Node réussis ; navigation Chromium locale bloquée par politique administrateur. CI à exécuter. Logo, thèmes, icône et collisions d'ornements non traités.
+
+
+## Deck Test — update1
+Update1 Test : cache versionné, installation atomique avec revalidation HTTP, activation différée jusqu’à fermeture des anciennes fenêtres, navigation depuis le cache cohérent. Aucun changement de données ou de graphismes.

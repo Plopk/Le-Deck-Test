@@ -15,3 +15,7 @@ npm test réussi (règles, 127 matrices, 48 assertions), syntaxe app.js, sw.js e
 
 ### Déploiement test séparé
 Copie réservée au dépôt Le-Deck-Test. Clés localStorage deck-test-* et cache deck-test-beta33 ; ne jamais fusionner cette copie dans main. Même origine GitHub Pages : séparation logique, non frontière de sécurité. Tests navigateur et coexistence iPhone à vérifier.
+
+
+## Deck Test — update1
+Update1 : npm test réussi (règles, 127 matrices, 48 assertions et simulation cache Node). Test navigateur de migration et Safari physique non exécutés.

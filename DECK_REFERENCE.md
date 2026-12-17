@@ -114,3 +114,7 @@ Voir CHANGELOG.md et TESTS.md. Aucun changement des règles XP ou matériaux. Va
 
 ### Déploiement test séparé
 Copie réservée au dépôt Le-Deck-Test. Clés localStorage deck-test-* et cache deck-test-beta33 ; ne jamais fusionner cette copie dans main. Même origine GitHub Pages : séparation logique, non frontière de sécurité. Tests navigateur et coexistence iPhone à vérifier.
+
+
+## Deck Test — update1
+Update1 Test : clé deck-test-v2-beta16 inchangée ; cache deck-test-beta33-update1 ; activation différée, navigation index en cache. Ne pas fusionner dans stable.
