@@ -41,6 +41,9 @@ test('Accomplissement classique et XP persistés',async({page})=>{
   await page.locator('[data-group="classic"]').click();
   await page.locator('[data-card]').filter({hasText:'Mission XP QA'}).click();
   await page.locator('#done').click();
+  await expect(page.locator('#modal.reward-running .mission')).toBeVisible();
+  await expect(page.locator('#modal.reward-running canvas.fx20')).toBeVisible();
+  await page.screenshot({path:'test-results/reward-'+test.info().project.name+'.png'});
   await expect.poll(()=>page.evaluate(k=>{const s=JSON.parse(localStorage.getItem(k));const m=s.missions.find(m=>m.title==='Mission XP QA');return {done:m?.done,xp:s.history.filter(h=>h.id===m?.id).reduce((a,h)=>a+h.xp,0)}},key)).toEqual({done:true,xp:50});
   await expect(page.locator('#modal')).not.toHaveAttribute('open','',{timeout:15000});
   await page.reload();
