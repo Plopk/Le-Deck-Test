@@ -35,3 +35,7 @@ Copie réservée au dépôt Le-Deck-Test. Clés localStorage deck-test-* et cach
 
 ## Deck Test — update1
 Base exacte : Le-Deck-Test.rar, 131 CRC identiques au ZIP Test. Guillaume a importé sa sauvegarde et confirmé la persistance après relance. Candidat update1 : cache uniquement ; déployer sur Le-Deck-Test/main, vérifier données et réouverture. Lot graphique 2 en attente.
+
+
+## Deck Test — bêta 33 lot 2
+Lot 2 Test : indicateur de version dans Réglages, thème général Balatro fixe (huit palettes conservées), commandes sur grille et défilement, fond CSS de secours permanent et gestion de perte WebGL, enseignes légèrement rentrées. Clé de données inchangée. Cache deck-test-beta33-lot2. Tests Node réussis (règles, 127 matrices, 48 assertions, simulation cache), syntaxe JS réussie. Navigation Chromium bloquée ERR_BLOCKED_BY_ADMINISTRATOR ; rendu, collisions et Safari à valider. Logo et icône reportés. Update1 : données conservées selon Guillaume, version effectivement chargée non confirmée.

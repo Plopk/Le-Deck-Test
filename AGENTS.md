@@ -6,3 +6,7 @@ Les matrices de glyphes ne constituent pas des scénarios métier. Ne pas confon
 
 ## Deck Test — update1
 Pour Deck Test, conserver les clés deck-test-* et ne jamais fusionner cette copie dans le dépôt stable.
+
+
+## Deck Test — bêta 33 lot 2
+Lot 2 Test : indicateur de version dans Réglages, thème général Balatro fixe (huit palettes conservées), commandes sur grille et défilement, fond CSS de secours permanent et gestion de perte WebGL, enseignes légèrement rentrées. Clé de données inchangée. Cache deck-test-beta33-lot2. Tests Node réussis (règles, 127 matrices, 48 assertions, simulation cache), syntaxe JS réussie. Navigation Chromium bloquée ERR_BLOCKED_BY_ADMINISTRATOR ; rendu, collisions et Safari à valider. Logo et icône reportés. Update1 : données conservées selon Guillaume, version effectivement chargée non confirmée.

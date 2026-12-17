@@ -118,3 +118,7 @@ Copie réservée au dépôt Le-Deck-Test. Clés localStorage deck-test-* et cach
 
 ## Deck Test — update1
 Update1 Test : clé deck-test-v2-beta16 inchangée ; cache deck-test-beta33-update1 ; activation différée, navigation index en cache. Ne pas fusionner dans stable.
+
+
+## Deck Test — bêta 33 lot 2
+Lot 2 Test : indicateur de version dans Réglages, thème général Balatro fixe (huit palettes conservées), commandes sur grille et défilement, fond CSS de secours permanent et gestion de perte WebGL, enseignes légèrement rentrées. Clé de données inchangée. Cache deck-test-beta33-lot2. Tests Node réussis (règles, 127 matrices, 48 assertions, simulation cache), syntaxe JS réussie. Navigation Chromium bloquée ERR_BLOCKED_BY_ADMINISTRATOR ; rendu, collisions et Safari à valider. Logo et icône reportés. Update1 : données conservées selon Guillaume, version effectivement chargée non confirmée.

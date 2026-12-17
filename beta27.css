@@ -2,3 +2,17 @@
 
 /* Beta 33: layout only; preserve card face dimensions. */
 .create27 .form27{min-height:0;flex:1 1 0;overflow-y:auto}.create27 .panel27,.create27 .preview27,.create27 details{flex-shrink:0}.create27 .choices27{grid-template-columns:1fr;gap:10px}.create27 .choices27 button{white-space:normal;word-break:normal;overflow-wrap:normal;min-height:48px!important}.create27 .bar27{gap:12px;flex-shrink:0}.card20[open]{gap:12px!important}.card20>.home-stats{min-height:0!important;flex:0 0 auto;padding:12px!important}.card20>.mission{max-height:none!important;flex-shrink:0;margin:8px auto!important}.card20>.actions{gap:12px!important;flex-shrink:0}.card20 .actions button{min-width:0;white-space:normal;overflow-wrap:normal;border-radius:7px!important}.card20>button{flex-shrink:0}.card20 .hd-category,.card20 .hd-effort{max-width:150px;white-space:normal;text-align:center}.card20 .hd-card[role=button]{cursor:pointer}
+
+/* Lot 2 : commandes accessibles, fond de secours permanent et coins séparés. */
+body[data-view=home][data-theme=custom]{background:repeating-conic-gradient(from 25deg at 50% 43%,#214d50 0deg 35deg,#742d39 65deg 100deg,#214d50 120deg)!important}
+#bg27{z-index:-1;}
+.card20[open]{padding-bottom:max(24px,env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain}
+.card20>.actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;flex:none!important}
+.card20>.actions #done{grid-column:1/-1}
+.card20>.actions button,.card20>button{min-height:48px!important;height:auto!important;max-height:none!important;margin:0!important;overflow-wrap:anywhere;white-space:normal!important}
+.create27[open]{box-sizing:border-box;max-height:100dvh!important;height:100dvh!important;padding-bottom:max(16px,env(safe-area-inset-bottom))!important}
+.create27 .bar27{padding-bottom:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.create27 .bar27 button{min-width:0;white-space:normal!important;overflow-wrap:anywhere;height:auto!important;margin:0!important}
+.hd-card .hd-suit{left:16px;top:15px;z-index:3;max-width:30px}
+.hd-card .hd-suit.bottom{left:auto;top:auto;right:16px;bottom:15px}
+#deck-version{font-size:13px;color:#fff;padding:8px 0;margin:0}

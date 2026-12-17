@@ -12,3 +12,7 @@ Révélation persistante jusqu'au toucher ou activation clavier ; ajustements de
 
 ## Deck Test — update1
 Update1 Test : cache versionné, installation atomique avec revalidation HTTP, activation différée jusqu’à fermeture des anciennes fenêtres, navigation depuis le cache cohérent. Aucun changement de données ou de graphismes.
+
+
+## Deck Test — bêta 33 lot 2
+Lot 2 Test : indicateur de version dans Réglages, thème général Balatro fixe (huit palettes conservées), commandes sur grille et défilement, fond CSS de secours permanent et gestion de perte WebGL, enseignes légèrement rentrées. Clé de données inchangée. Cache deck-test-beta33-lot2. Tests Node réussis (règles, 127 matrices, 48 assertions, simulation cache), syntaxe JS réussie. Navigation Chromium bloquée ERR_BLOCKED_BY_ADMINISTRATOR ; rendu, collisions et Safari à valider. Logo et icône reportés. Update1 : données conservées selon Guillaume, version effectivement chargée non confirmée.
