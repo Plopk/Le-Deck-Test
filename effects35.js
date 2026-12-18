@@ -24,9 +24,26 @@ function createBurnMask(w,h){
  function draw(progress){engine.draw(progress,0);mg.clearRect(0,0,w,h);mg.drawImage(engine.c,0,0);engine.draw(progress,1);eg.clearRect(0,0,w,h);eg.drawImage(engine.c,0,0)}
  return {mask,edge,draw,dispose(){engine.dispose()}};
 }
+// Convert contiguous opaque runs of the exact existing binary alpha field to CSS geometry.
+ // No asynchronous PNG decode or image replacement during either animation.
+function maskGeometry(data,w,h,width,height){
+ const sx=width/w,sy=height/h,fmt=n=>Math.round(n*100)/100;
+ let path=[],active=new Map();
+ function emit(run){let x=fmt(run.x*sx),y=fmt(run.y*sy),x2=fmt(run.end*sx),y2=fmt(run.bottom*sy);path.push(`M${x} ${y}H${x2}V${y2}H${x}Z`)}
+ for(let y=0;y<h;y++){
+  const next=new Map();
+  for(let x=0;x<w;){while(x<w&&data[(y*w+x)*4+3]<128)x++;if(x===w)break;const start=x;while(x<w&&data[(y*w+x)*4+3]>=128)x++;
+   const key=start+':'+x,run=active.get(key)||{x:start,end:x,y,bottom:y};run.bottom=y+1;next.set(key,run);active.delete(key);
+  }
+  for(const run of active.values())emit(run);active=next;
+ }
+ for(const run of active.values())emit(run);
+ return path.length?'path("'+path.join(' ')+'")':'inset(100%)';
+}
 function cloneVisible(original,kind){
  // Scroll only if the card is outside the viewport. The modal remains the top layer.
  root.scrollTop=0;
+ original.getAnimations?.().forEach(a=>a.cancel());
  let r=original.getBoundingClientRect();
  if(r.top<5||r.bottom>innerHeight-5){original.scrollIntoView({block:'center',behavior:'auto'});r=original.getBoundingClientRect()}
  const copy=original.cloneNode(true);copy.removeAttribute('id');copy.removeAttribute('role');copy.removeAttribute('tabindex');
@@ -55,7 +72,7 @@ function runEffect(original,kind,target,onCredit){
   resolve();
  }
  try{
-  ({copy,r}=cloneVisible(original,kind));const w=Math.max(1,Math.ceil(r.width/2.5)),h=Math.max(1,Math.ceil(r.height/2.5));
+  ({copy,r}=cloneVisible(original,kind));const w=Math.max(1,Math.ceil(r.width/(kind==='light'?2.2:2.5))),h=Math.max(1,Math.ceil(r.height/(kind==='light'?2.2:2.5)));
   mask=kind==='light'?createLightMask(w,h):createBurnMask(w,h);
   layer=document.createElement('canvas');layer.className='fx20';layer.width=Math.ceil(innerWidth/2);layer.height=Math.ceil(innerHeight/2);root.append(layer);
   const g=layer.getContext('2d');g.imageSmoothingEnabled=false;
@@ -76,8 +93,10 @@ function runEffect(original,kind,target,onCredit){
     g.clearRect(0,0,layer.width,layer.height);
     const progress=kind==='light'?clamp((f-.08)/.58):clamp((f-.08)/.86);
     if(progress>0){
-     mask.draw(progress);const uri='url('+mask.mask.toDataURL('image/png')+')';copy.style.maskImage=copy.style.webkitMaskImage=uri;
-     copy.style.maskSize=copy.style.webkitMaskSize='100% 100%';copy.style.maskRepeat=copy.style.webkitMaskRepeat='no-repeat';copy.style.maskMode='alpha';
+     mask.draw(progress);
+     const geometry=maskGeometry(mask.mask.getContext('2d').getImageData(0,0,w,h).data,w,h,r.width,r.height);
+     const clip=CSS.supports('clip-path',geometry)?geometry:`inset(0 0 ${Math.round(progress*100)}% 0)`;
+     copy.style.clipPath=copy.style.webkitClipPath=clip;
      g.drawImage(mask.edge,r.left/2,r.top/2,r.width/2,r.height/2);
     }
     let arrived=0;
@@ -101,17 +120,17 @@ async function rewardVisual({xp,start,today,goal,doneCount,kind,crossed,onCross}
  const original=root.querySelector('.mission'),counter=root.querySelector('.xp35');
  DeckUI35.scoreUpdate(root,start,goal,Math.max(0,doneCount-(kind==='complete'?1:0)));
  if(s.settings.effects&&s.settings.ev){duck();soundtrack.volume=Math.min(1,s.settings.mv/100)*.12}
- const note=i=>{if(s.settings.effects&&s.settings.ev)audio().then(()=>tone(440*Math.pow(2,i/7),ac.currentTime,.12,s.settings.ev/100*.38,'triangle')).catch(()=>{})};
+ const note=i=>{if(window.Deck38){window.Deck38.sound('reward',original?.dataset.material||'classic',xp,false,i);return}if(s.settings.effects&&s.settings.ev)audio().then(()=>tone(440*Math.pow(2,i/7),ac.currentTime,.12,s.settings.ev/100*.38,'triangle')).catch(()=>{})};
  try{
   await runEffect(original,'light',counter,i=>{DeckUI35.scoreUpdate(root,start+Math.round(xp*i/6),goal,i===6?doneCount:undefined);note(i)});
   DeckUI35.scoreUpdate(root,today,goal,doneCount);
   if(crossed){onCross?.();if(s.settings.effects&&s.settings.ev)sound(75);if(counter&&DeckMotion.enabled()){counter.closest('.score35')?.classList.add('goal-flash17');await new Promise(r=>setTimeout(r,500))}}
- }finally{if(original?.isConnected)original.style.visibility=''}
+ }finally{/* Original stays hidden until its caller closes/replaces the modal. */}
 }
 celebrate=async function(m,h){
  const history=s.history.filter(x=>x.date===day()),today=sum(history),start=today-h.xp,goal=s.settings.goal,doneCount=history.filter(x=>x.kind==='complete').length;
  const crossed=today>=goal&&start<goal&&s.goalCelebrated!==day();
  try{await rewardVisual({xp:h.xp,start,today,goal,doneCount,kind:h.kind,crossed,onCross:()=>{s.goalCelebrated=day();save()}})}finally{afterReward(m)}
 };
-window.DeckEffects35={rank,createLightMask,runEffect,rewardVisual};
+window.DeckEffects35={rank,createLightMask,maskGeometry,runEffect,rewardVisual};
 })();

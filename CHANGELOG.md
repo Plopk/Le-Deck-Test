@@ -44,3 +44,11 @@ Base : archive bêta 34 testée sur iPhone. Les retours et la liste finale ont �
 - Réglages harmonisés et raccourcis (4 palettes, interrupteurs et volumes), 2 nouvelles pistes originales, carte de test isolée.
 - Création : en-tête redondant supprimé, catégorie sélectionnée seule accentuée, XP automatiques.
 - Continuité de texture polychrome via canvas persistants, clonage de matière pour les deux effets. Fond, matériaux, ressources d'origine et logique XP préservés. Cache beta36, sept références actualisées, extension des scénarios QA. Candidate, non publiée.
+
+
+## 37 — 18 décembre 2026
+Rubans lumineux (shader original) et choix du fond; animation visible du titre TO-DO, titres de listes agrandis; remplacement du masque PNG dynamique par clip géométrique et prévention des conflits d'animations. Cache 37. Tests supplémentaires et documentation. Aucun changement volontaire de règles XP, modèle de données, sons ou ressources graphiques.
+
+
+## 38 — 18 décembre 2026
+Forge lumineuse de création, carte réactive, consultation distribuée, signatures audio physiques et magiques, récompenses XP et combustion sonore, test fictif enrichi. Réglages et version 38. Règles, ressources et carte au repos inchangées.

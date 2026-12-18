@@ -1,0 +1,9 @@
+DECK TEST — BÊTA 37 : vérifications iPhone
+- Réglages affichent bêta 37 ; missions, XP et historique conservés.
+- Accueil : fond Rubans lumineux animé, lisible ; flammes TO-DO bien visibles, reflet discret.
+- Réglages > Fond de l’accueil : Tourbillon (ancien), puis Rubans lumineux ; préférence conservée après fermeture/rouverture.
+- Classiques, Récurrentes et Chantiers : titres assez grands, aucun clignotement, or et polychrome conservés.
+- Réglages > Carte de test : tester les deux effets. Carte visible au départ, pas de flash, dissolution de lumière et combustion progressive. Pas d'XP réels.
+- Création : titre accessible au pouce, catégorie claire, XP automatiques ; la carte apparaît sans clignoter et attend le toucher.
+- Accomplir une mission réelle uniquement si souhaité : XP corrects, particules, musique et sons.
+- Si anomalie : préciser écran, type de carte, effet et moment ; conserver les données et le dépôt stable.

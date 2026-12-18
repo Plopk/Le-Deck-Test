@@ -29,9 +29,9 @@ settings=function(){
  main.replaceChildren(heading,group('Objectif',[goal]),palette,group('Son et animations',[...toggles.slice(0,2),track,...volumes,toggles[2]]),group('Test rapide',[testButton]),illustrations,group('Données',oldData),versionNote);
 };
 function testCard(){
- const m={id:'isolated-test36',title:'Carte de test',type:'classic',effort:'Tranquille',xp:100,requires:[],art:'card',created:day()};
+ const kind=$('test-material38')?.value||'classic',urgent=$('test-urgent38')?.checked||false;const m={id:'isolated-test36',title:'Carte de test',type:kind,effort:'Tranquille',xp:100,urgent,requires:[],art:'card',created:day()};
  show(paper(m,'')+'<p class="test-note36">Test · XP fictifs</p><div class="actions test-actions36"><button id="test-light36">Tester l’accomplissement</button><button id="test-burn36">Tester la combustion</button></div><button id="close" class="wide">Retour</button>');
- DeckUI35.scoreUpdate(root,0,s.settings.goal,0);
+ DeckUI35.scoreUpdate(root,0,s.settings.goal,0);window.Deck38?.interactive(root.querySelector('.mission'),m);window.Deck38?.sound('open',m.type,m.xp,m.urgent);
  let busy=false;
  function lock(){if(busy)return false;busy=true;root.querySelectorAll('button').forEach(b=>b.disabled=true);return true}
  $('test-light36').onclick=async()=>{if(!lock())return;try{await DeckEffects35.rewardVisual({xp:m.xp,start:0,today:m.xp,goal:s.settings.goal,doneCount:1,kind:'complete',crossed:false})}finally{close()}};
@@ -75,7 +75,7 @@ render=function(){
   if(selecting){$('select')?.remove();const bar=main.querySelector('.selection-bar');if(bar){for(const b of [...bar.children])nav.append(b);bar.remove()}}
   else if($('select'))nav.append($('select'));
   actions?.remove();
- }else{swapHeading(view==='stats'?'Statistiques':'Réglages');if(view==='settings'){main.querySelector('h2')?.remove();if($('deck-version')){$('deck-version').textContent='Deck Test — bêta 36';$('deck-version').classList.add('version36')}if(main.querySelector('p small'))main.querySelector('p small').textContent='Bêta 36 · Données locales, sans synchronisation automatique.';}}
+ }else{swapHeading(view==='stats'?'Statistiques':'Réglages');if(view==='settings'){main.querySelector('h2')?.remove();if($('deck-version')){$('deck-version').textContent='Deck Test — bêta 38';$('deck-version').classList.add('version36')}if(main.querySelector('p small'))main.querySelector('p small').textContent='Bêta 38 · Données locales, sans synchronisation automatique.';}}
 };
 // Remove moved controls before any render to avoid duplicate IDs. Keep back/stats/settings original listeners.
 const render36=render;

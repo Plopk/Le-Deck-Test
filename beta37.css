@@ -1,0 +1,14 @@
+/* Beta 37: original ribbon shader on home; old shader remains selectable. */
+body[data-view=home][data-home-bg37=ribbons] #bg27{image-rendering:auto}
+body.fallback27[data-theme=custom][data-view=home][data-home-bg37=ribbons]{background:radial-gradient(ellipse at 9% 25%,#087e83 0,transparent 37%),radial-gradient(ellipse at 85% 40%,#681747 0,transparent 51%),radial-gradient(ellipse at 78% 79%,#98371a 0,transparent 44%),linear-gradient(145deg,#0d2534,#261039 50%,#081d24)!important}
+body[data-view=home] header h1 .todo-brand36{isolation:isolate;overflow:visible}
+body[data-view=home] header h1 .shine37{display:block!important;position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 27%,#fff5cd90 42%,#c9f8ff70 50%,#f4b1f960 55%,transparent 69%);background-size:230% 100%;background-position:100% 0;mask:url(todo-braise.png) center / min(230px,72vw) auto no-repeat;-webkit-mask:url(todo-braise.png) center / min(230px,72vw) auto no-repeat;opacity:0;mix-blend-mode:screen;z-index:2}
+body.motion-on[data-view=home] .shine37{animation:shine37 7s ease-in-out infinite}
+@keyframes shine37{0%,30%{opacity:0;background-position:100% 0}39%{opacity:.8}57%{opacity:.7;background-position:0 0}65%,100%{opacity:0;background-position:0 0}}
+body[data-view=home] header h1 .title-flames37{display:block!important;position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible}
+.title-flames37 i{display:block;position:absolute;left:var(--x);top:var(--y);width:8px;height:13px;opacity:.72;background:linear-gradient(#ffed9d 0 23%,#ffc26b 23% 60%,#eb672d 60% 83%,#9e3820);clip-path:polygon(25% 0,50% 0,50% 23%,75% 23%,75% 45%,100% 45%,100% 80%,75% 80%,75% 100%,25% 100%,25% 80%,0 80%,0 45%,25% 45%);filter:drop-shadow(0 0 3px #f97e30);transform:scale(var(--s))}
+body.motion-on .title-flames37 i{animation-name:flames37!important;animation-duration:var(--duration,3s)!important;animation-delay:var(--delay,0s)!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+@keyframes flames37{0%{opacity:0;transform:translate(0,9px) scale(.5)}18%{opacity:.95}45%{opacity:.85;transform:translate(2px,-9px) scale(var(--s))}75%{opacity:.75;transform:translate(-3px,-23px) scale(.65)}100%{opacity:0;transform:translate(2px,-36px) scale(.25)}}
+body[data-view=list][data-theme=custom] #main .category-banner{font:900 clamp(24px,7vw,29px)/1.2 system-ui,sans-serif!important;letter-spacing:.25px;text-align:center;padding:11px 8px!important;min-height:54px;display:grid;place-items:center;box-sizing:border-box}
+body[data-view=list] .category-text35{max-width:100%;font-size:inherit!important;line-height:inherit!important;font-weight:900!important}
+@media(prefers-reduced-motion:reduce){body.motion-on .title-flames37 i,body.motion-on[data-view=home] .shine37{animation:none!important}}

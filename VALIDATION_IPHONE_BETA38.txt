@@ -1,0 +1,9 @@
+DECK TEST — BÊTA 38 : validation sur iPhone
+- Réglages affichent bêta 38 et données personnelles intactes.
+- Réglages > Test rapide : choisir ivoire/or/polychrome et urgence fictive. Ouvrir carte de test, toucher et relâcher ; forme originale intacte, réaction naturelle, sons distincts.
+- Tester la forge lumineuse : particules depuis les zones basses, carte se construit du bas vers le haut, sans flash. Toucher pendant la construction ne ferme pas. Une fois complète, attendre au moins 10 secondes : la carte doit rester, puis toucher pour la ranger.
+- Tester accomplissement (particules lumineuses, notes et XP fictifs) et combustion (son distinct et effet précédent conservé). Test ne modifie pas missions/XP.
+- Créer une vraie mission si souhaité : même forge, une seule mission enregistrée, XP automatiques, pas de fermeture automatique, revenir sur la liste pour vérifier.
+- Ouvrir une vraie grande carte urgente/récurrente/chantier : inclinaison et reflets au toucher, braises si urgence ; navigation et boutons restent fonctionnels.
+- Musiques, effets, volumes et option animation désactivée : vérifier audition et respect des réglages.
+- Conserver les données et le dépôt stable ; signaler catégorie, moment de l'effet et anomalie.

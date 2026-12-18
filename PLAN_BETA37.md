@@ -1,0 +1,7 @@
+# Plan bêta 37 — 18 décembre 2026
+Base : archive autonome 36, intacte. Retour iPhone et référence rubans dans RETOURS_IPHONE_BETA36.md. Critères avant code :
+- Fond accueil original `Rubans lumineux`, via shader continu, couleur turquoise/émeraude, violet, ambre, rouge, lumineux mais sombre derrière les commandes. Réutilisation du contexte WebGL existant, repli CSS. Ancien fond `Tourbillon` accessible dans Réglages, preference locale indépendante des palettes; rubans par défaut pour tester, autres écrans inchangés. Mouvement désactivable, arrêt hors accueil pour la variante.
+- Titre pixel TO-DO inchangé, braises perceptibles, reflets colorés doux; aucune animation si désactivée.
+- En-têtes listes 24–29 px minimum selon largeur; matière et lisibilité préservées à 320 et 390 px.
+- Dissolution/combustion : éviter remplacement d'images CSS alpha par frame (cause plausible de flash sur Safari). Convertir le même champ binaire en chemin CSS continu, garder fronts, particules, durée, son, paliers. Annuler les animations d'ouverture concurrentes sur le clone; une seule révélation sur création; pas de réapparition avant fermeture. Ne pas modifier le visage des grandes cartes, ni données XP. Safari physique reste à vérifier.
+- Tests automatisés Node et navigateur; scénario de fond/persistance, réduction des mouvements et vérification du clip progressif. Comparaison captures avant/après, noter limites. Archive autonome et lots iPhone, documentation et copie mail si possible. Pas de publication main.

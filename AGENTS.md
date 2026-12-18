@@ -32,3 +32,11 @@ Base : archive bêta 34 testée sur iPhone. Les retours et la liste finale ont �
 
 ## Bêta 36 (candidate)
 Retours iPhone bêta 35 : conserver le fond et les braises/or validés, corriger la navigation, simplifier création/réglages, réparer la continuité polychrome. Titre TO-DO Braise uniquement sur l’accueil. Les quatre palettes retenues remplacent le sélecteur à huit choix. Test rapide isolé en Réglages, seule exception aux laboratoires, utilise les effets réels sans écrire de mission ni XP. Voir PLAN_BETA36.md et RETOURS_IPHONE_BETA35.md pour décisions cumulatives et différées. Ne pas publier sur le dépôt stable. Clé de données inchangée.
+
+
+## Bêta 37 — continuité impérative
+Conserver les validations iPhone 36 et ne pas altérer les cartes, barèmes, stockage ou sons. Rubans et reflets du titre sont des propositions à valider; Tourbillon conservé en option. Vérifier tout effet transitoire pendant son exécution, ne jamais déclarer une absence de scintillement Safari sans test iPhone. Voir PLAN_BETA37.md et RETOURS_IPHONE_BETA36.md.
+
+
+## Bêta 38 — décisions impératives
+D physique + magique, C matière et puissance, C carte réactive. Forge lumineuse ascendante et attente sans durée limite ; seul toucher/activation clavier fait disparaître la carte créée. Ne modifier ni visage des cartes ni règles XP/stockage. Ni laboratoire permanent ni nouvelle mécanique ; seul test fictif en Réglages, sans écriture de données. Validation perceptive, audio et fluidité à effectuer sur iPhone.

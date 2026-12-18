@@ -5,3 +5,7 @@ Extraire tous les fichiers à la racine du dépôt GitHub Pages. Exporter le JSO
 Bêta 17 v2 : extraire à la racine GitHub Pages. Exporter les missions avant mise à jour. Laboratoire : deux studios indépendants.
 
 Historique des modifications et consignes de test : voir CHANGELOG.md, DECK_REFERENCE.md et VALIDATION_IPHONE_BETA36.txt.
+
+Bêta 37 : voir INSTALLATION_QA.txt et VALIDATION_IPHONE_BETA37.txt. Dépôt Test uniquement.
+
+Bêta 38 : lire INSTALLATION_QA.txt et VALIDATION_IPHONE_BETA38.txt. Dépôt Test uniquement.

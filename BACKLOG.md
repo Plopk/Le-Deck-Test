@@ -36,3 +36,22 @@ Les demandes validées sont intégrées dans le candidat : header/score provisoi
 ## Après bêta 36
 - À valider : disparition du clignotement polychrome sur Safari physique (titre, lignes, grandes cartes), navigation basse, titre Braise, réglages compacts, création et carte de test isolée, nouvelles pistes. Vérifier la lisibilité et la durée des animations à l’usage.
 - Report explicite : choix de plusieurs fonds (C/D à approfondir), aucun changement de fond en 36. Annulation d’accomplissement accidentel à concevoir avec restauration des données, retour haptique (PWA/iPhone à vérifier), enrichissement ciblé des effets et sons à prototyper. Ne pas ajouter de recherche de mission ni sélection automatique. Pas de nouvelle hiérarchie visuelle globale. Les options de carte utiles et les champs historiques de titre/dictée restent à clarifier si nécessaire après usage.
+
+
+## Bêta 37
+- [x] Nouveau fond accueil et possibilité de revenir au fond 36.
+- [x] Flammes de titre visibles et titres de listes agrandis.
+- [x] Supprimer le remplacement répété des images de masque; réduire les animations concurrentes.
+- [ ] Vérifier absence de clignotement sur iPhone, taille des titres, fond et flammes.
+- [ ] Tester création de carte sur iPhone (36 non testée).
+- [ ] Plus tard : autres choix de fonds, affinages matières/son et retour haptique compatible appareil, annulation accidentelle; préserver les décisions antérieures.
+
+
+## Bêta 38
+- [x] Forge ascendante avec particules et attente du toucher.
+- [x] Manipulation réactive et ouverture de consultation courte.
+- [x] Signatures sonores par matière et XP, forge, combustion et récompense.
+- [x] Test isolé matière/urgence et forge.
+- [ ] Validation iPhone : animation sans clignotement, réaction au doigt, plaisir sonore et mixage, performances.
+- [ ] Retour haptique : non intégré en l'absence de garantie de support PWA/iPhone.
+- [ ] Fonds supplémentaires, variations sonores et matières : à réévaluer après usage.

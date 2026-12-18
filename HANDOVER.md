@@ -64,3 +64,11 @@ Base : archive bêta 34 testée sur iPhone. Les retours et la liste finale ont �
 
 ## Reprise bêta 36
 Archive autonome Le_Deck_Test_beta36.zip, base 35 intacte. Voir PLAN_BETA36.md, RETOURS_IPHONE_BETA35.md, TESTS.md et VALIDATION_IPHONE_BETA36.txt. Tester sur le dépôt Le-Deck-Test sans changer l'origine ni la clé deck-test-v2-beta16 ; cache deck-test-beta36. Pas de fusion vers dépôt stable avant décision utilisateur. Les corrections de la 36 sont décrites dans CHANGELOG et DECK_REFERENCE. La carte de test ne doit jamais avoir d'effet dans les données réelles. Toute évolution des shaders doit garder la grande carte de production. Les retours physiques iPhone restent à recueillir avant validation ; poursuivre ensuite les chantiers différés du BACKLOG.
+
+
+## Bêta 37 — reprise
+Archive autonome issue de 36, déploiement Test seulement. Lire PLAN_BETA37.md, RETOURS_IPHONE_BETA36.md et VALIDATION_IPHONE_BETA37.txt. Modifications ciblées : beta27.js, beta37.js/css, effects35.js, beta34.js, beta20.js, index.html, beta36.js, sw.js; QA et docs. Clé de données inchangée. Ne pas considérer le défaut de flash résolu sur Safari réel tant que Guillaume ne l'a pas vérifié. Tourbillon 36 sélectionnable. Préserver les anciens ZIP.
+
+
+## Bêta 38 — reprise
+Base 37 intacte. Decisions utilisateur dans PLAN_BETA38.md. Code nouveau beta38.js/css, adaptation beta36.js pour test matière/urgence/version, effects35.js pour finesse et notes. Ne pas publier sur le dépôt stable. Voir VALIDATION_IPHONE_BETA38.txt. Garder les anciennes versions et données. Retour haptique reporté; iPhone réel indispensable pour validation perceptive.

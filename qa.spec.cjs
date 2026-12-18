@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const key='deck-test-v2-beta16';
-test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(4);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 36');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
+test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(4);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 38');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
 test('Création, rechargement et grande carte',async({page},info)=>{await page.goto('/');await page.locator('#add').click();await expect(page.locator('.create27')).toBeVisible();await page.screenshot({path:info.outputPath('creation.png')});await page.locator('#quick').fill('Mission QA');await page.locator('#submit').click();await expect(page.locator('.mission[role=button]')).toBeVisible();await page.waitForTimeout(2000);await expect(page.locator('.mission[role=button]')).toBeVisible();await page.locator('.mission[role=button]').click();await expect(page.locator('.category23').first()).toBeVisible({timeout:10000});await page.reload();await page.locator('.category23').first().click();await page.locator('[data-card]').filter({hasText:'Mission QA'}).click();await expect(page.locator('.mission')).toBeVisible();await page.screenshot({path:info.outputPath('carte.png')});expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.some(m=>m.title.includes('Mission QA')),key)).toBeTruthy();});
 test('Cache et démarrage hors ligne',async({page})=>{
   const {spawn}=require('node:child_process');
@@ -99,12 +99,20 @@ test('Matières, shader partagé animé et couleurs fonctionnelles',async({page}
  await expect(page.locator('#done')).toHaveText('Finir une tâche');expect(await page.locator('#done').evaluate(x=>getComputedStyle(x).backgroundColor)).toBe('rgb(35, 132, 94)');
  await expect(page.locator('.hd-card .gold35')).toHaveCount(0);
 });
+
+async function watchEffect37(page){
+ await page.evaluate(()=>{
+  window.effectSeen37={copy:false,canvas:false,clip:false,mask:false};
+  const scan=()=>{const c=document.querySelector('.effect-copy35');const v=window.effectSeen37;if(c){v.copy=true;v.clip||=c.style.clipPath.startsWith('path(');v.mask||=!!c.style.maskImage;}v.canvas||=!!document.querySelector('.effect-running35 canvas.fx20');};
+  window.effectWatcher37?.disconnect();window.effectWatcher37=new MutationObserver(scan);window.effectWatcher37.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class']});scan();
+ });
+}
+
 test('Combustion progressive, suppression et persistance',async({page},info)=>{
  await seed35(page);await page.locator('[data-group=classic]').click();await page.locator('[data-card="qa-ivory"]').click();
  await page.getByRole('button',{name:'Options',exact:true}).click();
- await page.locator('#delete').click();
- await expect(page.locator('.effect-running35 .effect-copy35')).toBeVisible();
- await expect(page.locator('.effect-running35 canvas.fx20')).toBeVisible();
+ await watchEffect37(page);await page.locator('#delete').click();
+ await expect.poll(()=>page.evaluate(()=>window.effectSeen37.copy&&window.effectSeen37.canvas)).toBe(true);
  await page.screenshot({path:info.outputPath('suppression.png')});
  await expect(page.locator('#modal')).not.toHaveAttribute('open','',{timeout:10000});
  expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.map(m=>m.id),key)).toEqual(['qa-gold','qa-poly']);
@@ -180,4 +188,57 @@ test('Bêta 36 : conservation des données, audio et largeur réduite',async({pa
  expect(await fit()).toBe(true);await page.locator('#stats23').click();expect(await fit()).toBe(true);await page.locator('#back34').click();await page.locator('#options23').click();expect(await fit()).toBe(true);
  for(const name of ['music-veille.wav','music-prisme.wav']){const dur=await page.evaluate(name=>new Promise((resolve,reject)=>{const a=new Audio('./'+name);a.onloadedmetadata=()=>resolve(a.duration);a.onerror=()=>reject(Error('Audio illisible '+name));}),name);expect(dur).toBeGreaterThan(30);}
  await page.locator('#back34').click();await page.locator('[data-group=major]').click();expect(await fit()).toBe(true);
+});
+
+test('Bêta 37 : rubans, titre, préférence conservée et titres de listes',async({page},info)=>{
+ await seed35(page);await expect(page.locator('body')).toHaveAttribute('data-home-bg37','ribbons');
+ await expect(page.locator('.title-flames37 i')).toHaveCount(12);await expect(page.locator('.shine37')).toBeVisible();
+ expect(await page.locator('.title-flames37 i').first().evaluate(e=>getComputedStyle(e).animationName)).toBe('flames37');
+ await page.screenshot({path:info.outputPath('rubans.png')});
+ await page.locator('#options23').click();await page.locator('#home-bg37').selectOption('swirl');await page.locator('#back34').click();await expect(page.locator('body')).toHaveAttribute('data-home-bg37','swirl');
+ await page.screenshot({path:info.outputPath('tourbillon.png')});await page.reload();await expect(page.locator('body')).toHaveAttribute('data-home-bg37','swirl');
+ await page.locator('#options23').click();await page.locator('#home-bg37').selectOption('ribbons');await page.locator('#anim').uncheck();await page.locator('#back34').click();
+ expect(await page.locator('.title-flames37 i').first().evaluate(e=>getComputedStyle(e).animationName)).toBe('none');
+ await page.setViewportSize({width:320,height:700});
+ for(const c of ['classic','permanent','major']){await page.locator('[data-group='+c+']').click();const h=page.locator('.category-text35');await expect(h).toBeVisible();expect(await h.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(24);expect(await h.evaluate(e=>e.scrollWidth<=e.parentElement.clientWidth)).toBeTruthy();await page.screenshot({path:info.outputPath(c+'-320.png')});await page.locator('#back34').click();}
+});
+test('Bêta 37 : masque progressif sans URL ni disparition prématurée',async({page},info)=>{
+ await seed35(page);await page.locator('#options23').click();
+ for(const kind of ['light','burn']){
+  await page.locator('#test-card36').click();await watchEffect37(page);await page.locator('#test-'+kind+'36').click();
+  await expect.poll(()=>page.evaluate(()=>window.effectSeen37.clip&&window.effectSeen37.copy&&window.effectSeen37.canvas)).toBe(true);
+  expect(await page.evaluate(()=>window.effectSeen37.mask)).toBe(false);
+  await page.screenshot({path:info.outputPath(kind+'-clip.png')});await expect(page.locator('#modal')).not.toHaveAttribute('open','',{timeout:10000});
+ }
+});
+
+test('Bêta 38 : forge ascendante, attente et sortie explicite',async({page},info)=>{
+ await seed35(page);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.locator('#add').click();await page.locator('#quick').fill('Forge QA');await page.locator('#submit').click();
+ const c=page.locator('.mission[role=button]'),modal=page.locator('#modal');await expect(c).toBeVisible();
+ await expect(modal).toHaveAttribute('data-forge38','building');await expect(c).toHaveAttribute('aria-disabled','true');
+ await expect.poll(()=>c.evaluate(e=>Number(e.dataset.forgeProgress38||0))).toBeGreaterThan(0);
+ await page.screenshot({path:info.outputPath('forge.png')});
+ await expect(modal).toHaveAttribute('data-forge38','ready',{timeout:8000});await expect(c).not.toHaveAttribute('aria-disabled','true');
+ expect(await c.evaluate(e=>e.style.clipPath)).toBe('');
+ await page.waitForTimeout(2500);await expect(modal).toHaveAttribute('open','');await expect(page.locator('.forge-hint38')).toBeVisible();
+ await page.screenshot({path:info.outputPath('forge-ready.png')});await c.click();await expect(modal).not.toHaveAttribute('open','');
+ expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.filter(m=>m.title==='Forge QA').length,key)).toBe(1);expect(errors).toEqual([]);
+});
+test('Bêta 38 : test isolé des matières, mouvement réduit et réaction',async({page},info)=>{
+ await seed35(page);await page.locator('#options23').click();
+ const saved=()=>page.evaluate(k=>localStorage.getItem(k),key),before=await saved();
+ await page.locator('#test-material38').selectOption('major');await page.locator('#test-urgent38').check();await page.locator('#test-card36').click();
+ const c=page.locator('.mission');await expect(c).toHaveAttribute('data-material','major');await expect(c.locator('.embers35')).toHaveCount(1);
+ await c.dispatchEvent('pointerdown',{pointerId:1,isPrimary:true,button:0,clientX:110,clientY:320});await expect(c).toHaveClass(/touch38/);
+ await page.screenshot({path:info.outputPath('touch-poly.png')});await c.dispatchEvent('pointerup',{pointerId:1});await expect(c).not.toHaveClass(/touch38/);await page.locator('#close').click();
+ expect(await saved()).toBe(before);
+ await page.locator('#anim').uncheck();const off=await saved();await page.locator('#test-forge38').click();await expect(page.locator('#modal')).toHaveAttribute('data-forge38','ready');await expect(page.locator('.forge-particles38')).toHaveCount(0);await page.locator('.mission[role=button]').click();await expect(page.locator('#modal')).not.toHaveAttribute('open','');expect(await saved()).toBe(off);
+});
+test('Bêta 38 : synthèse audio réelle et respect du réglage effets',async({page})=>{
+ await page.addInitScript(()=>{window.audio38={osc:0,noise:0};const C=window.AudioContext||window.webkitAudioContext;if(C){const proto=C.prototype;for(const [method,key] of [['createOscillator','osc'],['createBufferSource','noise']]){const old=proto[method];proto[method]=function(...a){window.audio38[key]++;return old.apply(this,a)}}}});
+ await seed35(page);await page.locator('#options23').click();await page.locator('#effects').check();await page.locator('#test-material38').selectOption('major');await page.locator('#test-card36').click();
+ await expect.poll(()=>page.evaluate(()=>window.audio38.osc)).toBeGreaterThan(0);await expect.poll(()=>page.evaluate(()=>window.audio38.noise)).toBeGreaterThan(0);
+ await page.locator('#close').click();await page.locator('#effects').uncheck();
+ const before=await page.evaluate(()=>({...window.audio38}));await page.locator('#test-card36').click();await page.waitForTimeout(300);expect(await page.evaluate(()=>window.audio38)).toEqual(before);await page.locator('#close').click();
 });

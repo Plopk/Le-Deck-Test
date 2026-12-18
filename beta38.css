@@ -1,0 +1,11 @@
+/* Transient only: no rest-state change to the original card art. */
+#modal.forge-running38 .mission{transition:none!important;pointer-events:none!important}
+#modal .forge-particles38{position:fixed;inset:0;width:100vw;height:100dvh;z-index:999;pointer-events:none;image-rendering:pixelated}
+#modal .forge-hint38{font:600 13px/1.35 system-ui;color:#e8d8ae;text-align:center;margin:10px 0 0;min-height:18px}
+#modal .forge-hint38[hidden]{display:block!important;visibility:hidden}
+body.motion-on #modal .hd-card.touch38{transform:perspective(680px) rotateX(var(--rx38,0deg)) rotateY(var(--ry38,0deg)) scale(.985)!important;transition:transform 85ms ease-out!important}
+body.motion-on #modal .hd-card.touch38:is([data-material=permanent],[data-material=major])::after{content:'';position:absolute;inset:4px;pointer-events:none;z-index:8;border-radius:8px;background:radial-gradient(ellipse at var(--fx38,50%) var(--fy38,50%),#fffbe65c,transparent 58%);mix-blend-mode:screen}
+.touch-embers38{position:absolute;inset:0;pointer-events:none;z-index:9}
+.touch-embers38 i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;background:#ffc26b;box-shadow:0 0 4px #f67d2b;animation:touchSpark38 .42s ease-out both}
+@keyframes touchSpark38{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@media(prefers-reduced-motion:reduce){body.motion-on #modal .hd-card.touch38{transform:none!important}.touch-embers38{display:none!important}}
