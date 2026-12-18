@@ -68,14 +68,14 @@ render=function(){
  header.querySelector('.list-score36')?.remove();
  nav.dataset.mode36=view==='list'?(selecting?'selection':'list'):view;
  const back=$('back34');if(back)back.hidden=view==='home'||(view==='list'&&selecting);
- if(view==='home'){brand();return}
+ if(view==='home'){h1.replaceChildren();h1.hidden=true;return}
  if(view==='list'){
   h1.hidden=true;header.insertAdjacentHTML('beforeend','<div class="list-score36">'+homeStats()+'</div>');
   const actions=main.querySelector(':scope > .actions');
   if(selecting){$('select')?.remove();const bar=main.querySelector('.selection-bar');if(bar){for(const b of [...bar.children])nav.append(b);bar.remove()}}
   else if($('select'))nav.append($('select'));
   actions?.remove();
- }else{swapHeading(view==='stats'?'Statistiques':'Réglages');if(view==='settings'){main.querySelector('h2')?.remove();if($('deck-version')){$('deck-version').textContent='Deck Test — bêta 40';$('deck-version').classList.add('version36')}if(main.querySelector('p small'))main.querySelector('p small').textContent='Bêta 40 · Données locales, sans synchronisation automatique.';}}
+ }else{swapHeading(view==='stats'?'Statistiques':'Réglages');if(view==='settings'){main.querySelector('h2')?.remove();if($('deck-version')){$('deck-version').textContent='Deck Test — bêta 42';$('deck-version').classList.add('version36')}if(main.querySelector('p small'))main.querySelector('p small').textContent='Bêta 42 · Données locales, sans synchronisation automatique.';}}
 };
 // Remove moved controls before any render to avoid duplicate IDs. Keep back/stats/settings original listeners.
 const render36=render;

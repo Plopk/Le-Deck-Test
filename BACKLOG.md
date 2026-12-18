@@ -63,3 +63,17 @@ Les demandes validées sont intégrées dans le candidat : header/score provisoi
 
 ## Bêta 40 — candidate du 18 décembre 2026
 Voir PLAN_BETA40.md, PLAN_BETA40_DICTEE.md et BETA40_DECISIONS_ARTISTIQUES.md pour spécifications cumulatives. Nouvelle interface à trois identités indépendantes des palettes et du fond. Foyer V12, rituel déclenché volontairement après objectif, instantané des XP du jour exclusivement visuels et retour volontaire. Critères de création repliables, interprétation locale et maintien pour dicter, onze sprites sélectionnés. Cache deck-test-beta40, clé deck-test-v2-beta16 inchangée. app.js, pixel-engine.js, materials35.js, effects35.js et les illustrations antérieures identiques. Utiliser uniquement le dépôt Test. Node : tests historiques et cinq scénarios de dictée, vérifications ressources et syntaxe du rituel réussis. Tentative des deux tests navigateur dédiés sur Chromium et WebKit : binaires absents, 4 échecs au lancement (aucun parcours exécuté). CI et Safari physique à effectuer. Le contrôle visuel global, la cadence, l'audio, le micro, les costumes et le retour du lutin nécessitent validation ; pas de garantie d'absence de régression visuelle. Ne pas déclarer la candidate stable. Les ressources d'origine et prototypes restent archivés séparément dans les versions précédentes.
+
+## Bêta 41 — à contrôler après installation
+- [ ] Safari : facettes et reflet Chantiers continus, sans scintillement parasite, texte lisible ; braises réellement plus intenses, non tronquées.
+- [ ] Fond identique en navigation, création, carte, statistiques et réglages, aucun saut.
+- [ ] XP : fragments liés à la désintégration, front de jauge, tempo, clic pour passer, annulation et montant final.
+- [ ] Rituel test disponible, aucune donnée modifiée ; vraie transition, volume musique C, synchronisation arrêt au lancer, départ gobelin sans inversion.
+- [ ] Cues synchronisés, audio perceptif, compatibilité mode animations/musique/effets désactivés.
+- [ ] CI Chromium/WebKit verte, validation physique avant stable. C1 rejeté.
+
+## Bêta 42 — vérifications avant pause
+- [ ] Safari : accueil sans titre ni vide, score en haut, menus accessibles en bas, autres titres conservés.
+- [ ] Récurrentes : bonus ancien plafonné à 20 %, nouvelle progression ±5, XP historiques et réglages intacts.
+- [ ] Choisir 1000 XP dans Réglages si l'ancien objectif est conservé. Observer l'équilibre réel à l'usage avant de modifier.
+- [ ] CI et validation iPhone ; contrôler également les nouveautés 41 non validées. 

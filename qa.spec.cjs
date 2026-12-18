@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const key='deck-test-v2-beta16';
-test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(7);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 40');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
+test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(7);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 42');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
 test('Création, rechargement et grande carte',async({page},info)=>{await page.goto('/');await page.locator('#add').click();await expect(page.locator('.create27')).toBeVisible();await page.screenshot({path:info.outputPath('creation.png')});await page.locator('#quick').fill('Mission QA');await page.locator('#submit').click();await expect(page.locator('.mission[role=button]')).toBeVisible();await page.waitForTimeout(2000);await expect(page.locator('.mission[role=button]')).toBeVisible();await page.locator('.mission[role=button]').click();await expect(page.locator('.category23').first()).toBeVisible({timeout:10000});await page.reload();await page.locator('.category23').first().click();await page.locator('[data-card]').filter({hasText:'Mission QA'}).click();await expect(page.locator('.mission')).toBeVisible();await page.screenshot({path:info.outputPath('carte.png')});expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.some(m=>m.title.includes('Mission QA')),key)).toBeTruthy();});
 test('Cache et démarrage hors ligne',async({page})=>{
   const {spawn}=require('node:child_process');
@@ -74,7 +74,7 @@ async function seed35(page){
 }
 test('Matières, shader partagé animé et couleurs fonctionnelles',async({page},info)=>{
  await seed35(page);
- await expect(page.locator('.todo-brand36 img')).toHaveAttribute('alt','TO-DO');
+ await expect(page.locator('header')).toBeHidden();
  await expect(page.locator('.score35 .xp35')).toHaveText('0');
  await expect(page.locator('[data-group=classic] .embers35 i')).toHaveCount(8);
  await page.locator('[data-group=major]').click();
@@ -131,7 +131,7 @@ test('Animations désactivées et sauvegarde des réglages',async({page})=>{
 test('Bêta 36 : navigation, score commun et réglages compacts',async({page},info)=>{
  await seed35(page);
  const count=()=>page.locator('nav button:visible').count();
- await expect(page.locator('.todo-brand36 img')).toBeVisible();
+ await expect(page.locator('header')).toBeHidden();
  await page.locator('#stats23').click();await expect(page.locator('header h1')).toHaveText('Statistiques');expect(await count()).toBe(1);
  await expect(page.locator('#main .score35')).toHaveCount(1);await expect(page.locator('#main progress')).toHaveCount(0);
  const today=page.locator('[data-tab=today]');expect(await today.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBeTruthy();
@@ -192,13 +192,12 @@ test('Bêta 36 : conservation des données, audio et largeur réduite',async({pa
 
 test('Bêta 37 : rubans, titre, préférence conservée et titres de listes',async({page},info)=>{
  await seed35(page);await expect(page.locator('body')).toHaveAttribute('data-home-bg37','hearth');
- await expect(page.locator('.title-flames37 i')).toHaveCount(12);await expect(page.locator('.shine37')).toBeVisible();
- expect(await page.locator('.title-flames37 i').first().evaluate(e=>getComputedStyle(e).animationName)).toBe('flames37');
+ await expect(page.locator('header')).toBeHidden();await expect(page.locator('.todo-brand36')).toHaveCount(0);
  await page.locator('#options23').click();await page.locator('#home-bg37').selectOption('ribbons');await page.locator('#back34').click();await page.screenshot({path:info.outputPath('rubans.png')});
  await page.locator('#options23').click();await page.locator('#home-bg37').selectOption('swirl');await page.locator('#back34').click();await expect(page.locator('body')).toHaveAttribute('data-home-bg37','swirl');
  await page.screenshot({path:info.outputPath('tourbillon.png')});await page.reload();await expect(page.locator('body')).toHaveAttribute('data-home-bg37','swirl');
  await page.locator('#options23').click();await page.locator('#home-bg37').selectOption('ribbons');await page.locator('#anim').uncheck();await page.locator('#back34').click();
- expect(await page.locator('.title-flames37 i').first().evaluate(e=>getComputedStyle(e).animationName)).toBe('none');
+ await expect(page.locator('header')).toBeHidden();
  await page.setViewportSize({width:320,height:700});
  for(const c of ['classic','permanent','major']){await page.locator('[data-group='+c+']').click();const h=page.locator('.category-text35');await expect(h).toBeVisible();expect(await h.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(24);expect(await h.evaluate(e=>e.scrollWidth<=e.parentElement.clientWidth)).toBeTruthy();await page.screenshot({path:info.outputPath(c+'-320.png')});await page.locator('#back34').click();}
 });
@@ -307,4 +306,38 @@ test('Bêta 40 : rituel avec vraies données sans crédit supplémentaire',async
  await page.screenshot({path:info.outputPath('beta40-rituel.png')});
  await scene.locator('#returnRitual').click();await expect(page.locator('#ritual-frame40')).toBeHidden();
  const after=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);expect(after).toEqual(before);
+});
+
+test('Bêta 41 : test du rituel isolé et fond continu',async({page},info)=>{
+ const data=fixture();data.settings.anim=false;data.settings.music=false;data.settings.effects=false;data.settings.homeBackground37='hearth';
+ await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data))},{key,data});
+ await page.goto('/');await expect(page.locator('#hearth40')).toBeVisible();
+ await page.locator('#options23').click();await expect(page.locator('#hearth40')).toBeVisible();
+ await expect(page.locator('#test-ritual41')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>document.querySelector('#ritual-frame40')?.contentWindow.DeckRitual40?.ready()||false),{timeout:30000}).toBe(true);
+ const before=await page.evaluate(k=>localStorage.getItem(k),key);
+ await page.locator('#test-ritual41').click();const scene=page.frameLocator('#ritual-frame40');
+ await expect(scene.locator('.total')).toHaveText('700 XP');await scene.locator('#returnRitual').click();
+ await expect(page.locator('#ritual-frame40')).toBeHidden();expect(await page.evaluate(k=>localStorage.getItem(k),key)).toBe(before);
+ await page.screenshot({path:info.outputPath('beta41-reglages.png')});
+});
+test('Bêta 41 : titre Chantiers facetté et fond continu',async({page},info)=>{
+ await page.goto('/');await page.locator('[data-group=major]').click();
+ await expect(page.locator('.category-banner .hd-crystal')).toBeVisible();
+ await expect(page.locator('.category-banner .poly36')).toBeVisible();
+ await expect(page.locator('.category-text35')).toHaveText('Chantiers');
+ await page.screenshot({path:info.outputPath('beta41-chantiers.png')});
+});
+
+test('Bêta 42 : accueil sans titre et migration du bonus sans réécriture historique',async({page},info)=>{
+ const data=fixture();data.settings.goal=2400;data.missions.find(m=>m.type==='permanent').bonus=50;
+ data.history=[{id:'historic',title:'Historique',date:'2026-12-10',xp:150,kind:'complete',art:'card',suit:'♦'}];
+ await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data))},{key,data});
+ await page.goto('/');await expect(page.locator('header')).toBeHidden();await expect(page.locator('.todo-brand36')).toHaveCount(0);
+ await expect(page.locator('.score35')).toBeVisible();await expect(page.locator('#add')).toBeVisible();
+ const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ expect(saved.settings.goal).toBe(2400);expect(saved.history).toEqual(data.history);
+ expect(saved.missions.find(m=>m.type==='permanent').bonus).toBe(20);
+ await page.screenshot({path:info.outputPath('beta42-accueil.png')});
+ await page.locator('#options23').click();await expect(page.locator('header h1')).toHaveText('Réglages');await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 42');
 });

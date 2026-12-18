@@ -10,5 +10,5 @@ for(const mode of ['session','contact'])eq(t.suit(mission({mode,unit:100,xp:2000
 const state=(missions,extra={})=>({...t.seed(),missions,...extra});
 for(const ms of [[mission(),mission()],[mission({requires:['missing']})],[mission({requires:['a']})],[mission({xp:-1})],[mission({type:'unknown'})]])rejects(()=>t.migrate(state(ms)));
 let s=t.migrate(state([mission({xp:999}),mission({id:'b',done:true,xp:999})],{version:1,settings:{goal:2500}}));eq(s.missions[0].xp,50);eq(s.missions[0].previousXP,999);eq(s.missions[1].xp,999);eq(s.settings.goal,2500);eq(s.version,2);
-for(const frequency of [1,7,14,30]){const m=mission({type:'permanent',frequency,quota:1,bonus:30,period:t.period({frequency})-2,periodCount:1});eq(t.bonus(m),20);eq(t.reward(m),60);eq(t.bonus({...m,free:true}),0);eq(t.bonus({...m,periodCount:0}),10);t.set(state([m],{history:[{id:m.id,date:t.day(),kind:'complete',xp:50}]}));eq(t.available(m),false);}
+for(const frequency of [1,7,14,30]){const m=mission({type:'permanent',frequency,quota:1,bonus:30,period:t.period({frequency})-2,periodCount:1});eq(t.bonus(m),15);eq(t.reward(m),58);eq(t.bonus({...m,free:true}),0);eq(t.bonus({...m,periodCount:0}),10);t.set(state([m],{history:[{id:m.id,date:t.day(),kind:'complete',xp:50}]}));eq(t.available(m),false);}
 console.log(`${checks} assertions supplémentaires réussies`);

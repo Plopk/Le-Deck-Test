@@ -7,7 +7,7 @@
  settings=function(){
   priorSettings();
   const panel=document.createElement('section');panel.className='settings-panel36';
-  const heading=document.createElement('h3');heading.textContent='Fond de l’accueil';
+  const heading=document.createElement('h3');heading.textContent='Fond de l’application';
   const label=document.createElement('label');label.textContent='Animation du fond';
   const select=document.createElement('select');select.id='home-bg37';
   for(const [value,name] of [['ribbons','Rubans lumineux'],['swirl','Tourbillon précédent'],['jade','Aurore émeraude'],['twilight','Crépuscule corail']]){const opt=document.createElement('option');opt.value=value;opt.textContent=name;select.append(opt)}

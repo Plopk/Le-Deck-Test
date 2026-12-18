@@ -17,12 +17,12 @@ function heat(el,score){
  if(!grade){layer?.remove();return}
  if(!layer){layer=document.createElement('span');layer.className='flames39';layer.setAttribute('aria-hidden','true');el.append(layer)}
  if(layer.dataset.grade!==String(grade)){layer.replaceChildren();layer.dataset.grade=grade;
- for(let i=0;i<grade*5;i++){const p=document.createElement('i');p.style.cssText='--x:'+((i*37+9)%100)+'%;--delay:'+(-i*.37)+'s;--d:'+(1.15+i%5*.21)+'s;--h:'+(4+grade*3+i%4*3)+'px;--dx:'+((i%5-2)*9)+'px';layer.append(p)}}
+ for(let i=0;i<grade*(el.classList.contains('line')?10:5);i++){const p=document.createElement('i');p.style.cssText='--x:'+((i*37+9)%100)+'%;--delay:'+(-i*.37)+'s;--d:'+(1.15+i%5*.21)+'s;--h:'+(4+grade*3+i%4*3)+'px;--dx:'+((i%5-2)*9)+'px';layer.append(p)}}
 }
 const deadlineScore=m=>D.dateIndex(m.deadline)===null?0:D.urgency({...m,urgent:false});
 function refreshHeat(){
  if(view==='home'){for(const b of main.querySelectorAll('[data-group]')){const ms=s.missions.filter(m=>m.type===b.dataset.group&&!m.done);heat(b,Math.max(0,...ms.map(deadlineScore)))}}
- if(view==='list'){for(const b of main.querySelectorAll('[data-card]')){const m=s.missions.find(x=>x.id===b.dataset.card);if(!m)continue;heat(b.closest('.line'),deadlineScore(m));let note=b.querySelector('.date-note39');if(!note&&D.info(m)){note=document.createElement('small');note.className='date-note39';b.append(note)}if(note)note.textContent=D.info(m)}}
+ if(view==='list'){for(const b of main.querySelectorAll('[data-card]')){const m=s.missions.find(x=>x.id===b.dataset.card);if(!m)continue;heat(b.closest('.line'),Math.max(m.urgent?65:0,deadlineScore(m)));let note=b.querySelector('.date-note39');if(!note&&D.info(m)){note=document.createElement('small');note.className='date-note39';b.append(note)}if(note)note.textContent=D.info(m)}}
  if(root.open&&currentCard&&!root.classList.contains('reward-running')){const m=s.missions.find(x=>x.id===currentCard);if(m){heat(root.querySelector('.mission'),deadlineScore(m));let note=root.querySelector('.card-date39');if(note)note.textContent=D.info(m)}}
 }
 let txn=null,timer=0,previousView=view;

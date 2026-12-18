@@ -30,7 +30,7 @@ function paint(t){
 }
 // Each destination has a persistent canvas. No changing data URL or text background-clip.
 function targets(){
- return [...document.querySelectorAll('body[data-view=list][data-category34=major] .line:not(.locked),body[data-view=list][data-category34=major] .category-text35,#modal[open] .hd-card[data-material=major]:not(.effect-copy35) .hd-surface')];
+ return [...document.querySelectorAll('body[data-view=list][data-category34=major] .line:not(.locked),body[data-view=list][data-category34=major] .category-banner,#modal[open] .hd-card[data-material=major]:not(.effect-copy35) .hd-surface')];
 }
 function paintTargets(){
  for(const target of targets()){

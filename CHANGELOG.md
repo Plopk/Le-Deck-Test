@@ -58,3 +58,13 @@ Forge lumineuse de création, carte réactive, consultation distribuée, signatu
 
 ## Bêta 40 — candidate du 18 décembre 2026
 Voir PLAN_BETA40.md, PLAN_BETA40_DICTEE.md et BETA40_DECISIONS_ARTISTIQUES.md pour spécifications cumulatives. Nouvelle interface à trois identités indépendantes des palettes et du fond. Foyer V12, rituel déclenché volontairement après objectif, instantané des XP du jour exclusivement visuels et retour volontaire. Critères de création repliables, interprétation locale et maintien pour dicter, onze sprites sélectionnés. Cache deck-test-beta40, clé deck-test-v2-beta16 inchangée. app.js, pixel-engine.js, materials35.js, effects35.js et les illustrations antérieures identiques. Utiliser uniquement le dépôt Test. Node : tests historiques et cinq scénarios de dictée, vérifications ressources et syntaxe du rituel réussis. Tentative des deux tests navigateur dédiés sur Chromium et WebKit : binaires absents, 4 échecs au lancement (aucun parcours exécuté). CI et Safari physique à effectuer. Le contrôle visuel global, la cadence, l'audio, le micro, les costumes et le retour du lutin nécessitent validation ; pas de garantie d'absence de régression visuelle. Ne pas déclarer la candidate stable. Les ressources d'origine et prototypes restent archivés séparément dans les versions précédentes.
+
+## Bêta 41 — 18 décembre 2026 (candidate Test)
+- Bandeau Chantiers facetté, variation chromatique et balayage de lumière ; braises de liste renforcées.
+- Fond global continu ; compteur XP alimenté par l'arrivée des fragments liés au masque, attente et toucher après absorption.
+- Test rituel indépendant dans Réglages, transition d'écran progressive, musique C depuis parent et gain dédié, suppression du retournement miroir de marche.
+- Audio PCM décodé en avance quand possible, récompense offset 50 ms ; ressources originales conservées.
+- Tests Node et syntaxe réussis, deux tests Playwright accueil bloqués au lancement (binaires non installés). Le rendu réel reste à valider sur iPhone.
+
+## Bêta 42 — 18 décembre 2026
+Bonus quotidien de régularité plafonné à 20 %, progression et pénalité de 5 points par période. Migration des anciens bonus, aucun recalcul historique ; défaut objectif 1000 XP, réglages déjà enregistrés préservés. Accueil sans titre. Nouvelle suite Node de migration/bonus, anciens tests adaptés aux nouvelles règles. Cache 42, pas de publication automatique.

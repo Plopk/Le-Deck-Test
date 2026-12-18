@@ -1,0 +1,34 @@
+/* Existing card materials untouched. Same category header geometry, no gray substrate. */
+body[data-home-bg37=hearth] #bg27{display:none!important}
+body[data-theme=custom][data-home-bg37=hearth]{background:#110d13 url(ritual-room40.png) center/100% 100% no-repeat fixed!important}
+body[data-home-bg37=hearth] #hearth40{z-index:-1}
+body[data-theme=custom] #modal{background:rgba(25,20,23,.84)!important}
+body[data-theme=custom] #modal::backdrop{background:rgba(14,12,17,.24)!important}
+body.fallback27[data-theme=custom][data-home-bg37=ribbons]{background:radial-gradient(ellipse at 9% 25%,#087e83 0,transparent 37%),radial-gradient(ellipse at 85% 40%,#681747 0,transparent 51%),radial-gradient(ellipse at 78% 79%,#98371a 0,transparent 44%),linear-gradient(145deg,#0d2534,#261039 50%,#081d24)!important}
+body[data-view=list][data-theme=custom][data-category34=major] #main .category-banner{background:#becbd5!important;border:2px solid #d5c6b3!important;box-shadow:inset 0 0 0 3px #fff3e68a,0 4px #242b2d!important;overflow:hidden}
+body[data-view=list][data-category34=major] .category-banner>.poly36{z-index:-1;border-radius:inherit}
+body[data-view=list][data-category34=major] .category-banner .hd-crystal{z-index:0;pointer-events:none;opacity:.73;mix-blend-mode:normal}
+body[data-view=list][data-category34=major] .category-banner .hd-crystal path{animation:none!important;fill-opacity:.86}
+body.motion-on[data-view=list][data-category34=major] .category-banner .hd-crystal{animation:prism41 12s linear infinite}
+@keyframes prism41{to{filter:hue-rotate(360deg)}}
+body[data-view=list][data-theme=custom][data-category34=major] #main .category-banner::before{inset:3px;width:auto;height:auto;border:1px solid #fff9e887;border-radius:4px;opacity:1;background:linear-gradient(112deg,transparent 25%,#fff9df85 45%,#fff9df25 55%,transparent 75%);background-size:230% 100%;z-index:1}
+body.motion-on[data-view=list][data-category34=major] #main .category-banner::before{animation:sweep41 4.8s ease-in-out infinite alternate}
+@keyframes sweep41{from{background-position:100% 0}to{background-position:0 0}}
+body[data-view=list][data-category34=major] .category-text35{color:#362b32!important;-webkit-text-fill-color:#362b32!important;text-shadow:0 1px #fff8f1,0 0 4px #fff7ecaa!important;z-index:2}
+body[data-view=list][data-category34=major] .category-text35>.poly36{display:none!important}
+body[data-view=list] .line[data-urgency39]:not([data-urgency39="0"]) .flames39{background:linear-gradient(to top,#ff8a34b8 0%,#d64b2080 14%,#a82b1940 28%,transparent 48%);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);box-shadow:inset 0 -7px 17px #f7532270;opacity:calc(.6 + var(--heat39)*.4)}
+body[data-view=list] .line[data-urgency39] .flames39 i{width:3px;height:5px;background:#ffe8a6;clip-path:none;box-shadow:0 0 6px #ff712a}
+body[data-view=list] .line[data-urgency39] .flames39 i:nth-child(3n){width:4px;height:8px;background:#ff912f}
+body[data-view=list] .line[data-urgency39="5"] .flames39{background:linear-gradient(to top,#ffc067e0,#fd6124b0 14%,#bd311a70 32%,transparent 52%)}
+#modal .reward-hold41{position:relative;z-index:1001;margin:12px auto;color:#f5d488;text-align:center;padding:8px}
+#ritual-frame40{will-change:clip-path}
+@media(prefers-reduced-motion:reduce){.category-banner .hd-crystal,.category-banner::before{animation:none!important}}
+
+body[data-theme=custom] #modal.effect-running35 .daily-track i{transition:none!important}
+
+/* Bêta 42 : retirer le titre sans conserver son espace. Score en haut,
+   catégories et actions en bas ; fichiers de logo conservés. */
+body[data-view=home] header{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important}
+body[data-view=home] #main>.read23{justify-content:flex-start!important;gap:12px;padding-top:max(8px,env(safe-area-inset-top));min-height:0}
+body[data-view=home] #main>.act23{flex:none}
+@media(max-height:650px){body[data-view=home] #main>.read23{min-height:150px}}
