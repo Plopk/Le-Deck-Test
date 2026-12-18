@@ -10,10 +10,11 @@ let seq=0,noiseBuffer;
 function noise(t,d,gain,frequency,mode='bandpass'){
  if(!noiseBuffer){noiseBuffer=ac.createBuffer(1,Math.floor(ac.sampleRate*.5),ac.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1}
  const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=noiseBuffer;f.type=mode;f.frequency.value=frequency;f.Q.value=.7;
- g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(Math.max(.0001,gain),t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f).connect(g).connect(ac.destination);src.start(t,0,d);src.stop(t+d+.01);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(Math.max(.0001,gain),t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f).connect(g).connect(window.DeckAudio39?.fxInput()||ac.destination);src.start(t,0,d);src.stop(t+d+.01);
 }
 function sound38(event,kind='classic',xp=100,urgent=false,step=0){
  if(!s.settings.effects||!s.settings.ev||document.hidden)return;
+ if(window.DeckAudio39&&['forge','burn'].includes(event)){window.DeckAudio39.cue(event);return}
  try{audio().then(()=>{
   if(!s.settings.effects||!s.settings.ev||document.hidden)return;
   const t=ac.currentTime+.012,v=s.settings.ev/100,n=level(xp),variation=[1,.98,1.025,.965,1.015][seq++%5],base=(kind==='permanent'?520:kind==='major'?440:330)*variation;

@@ -104,6 +104,13 @@ function runEffect(original,kind,target,onCredit){
      let px,py;
      if(kind==='light'){const arc=Math.sin(Math.PI*k)*(13+12*hash(p.u*200,p.v*200)),v=k*k*(3-2*k);px=lerp(x,tx,v)+Math.cos(p.a)*arc;py=lerp(y,ty,v)+Math.sin(p.a)*arc-14*Math.sin(Math.PI*k);g.globalAlpha=Math.max(.35,1-k*.43);g.fillStyle=['#fffbe6','#ffe8a6','#f5cd70'][p.shade]}
      else{px=x+Math.sin(k*3+p.a)*10*k;py=y-42*k;g.globalAlpha=(1-k)*.9;g.fillStyle=['#ffdb7b','#f98131','#b74725'][p.shade]}
+     if(kind==='light'){
+      const gx=Math.round(px/2),gy=Math.round(py/2),alpha=g.globalAlpha;
+      g.globalAlpha=alpha*.20;g.fillStyle='#ffba36';g.fillRect(gx-2,gy-2,p.size+4,p.size+4);
+      g.globalAlpha=alpha*.45;g.fillStyle='#ffdf79';g.fillRect(gx-1,gy-1,p.size+2,p.size+2);
+      g.globalAlpha=alpha;g.fillStyle=p.shade===0?'#fffce8':p.shade===1?'#ffe89b':'#f9c95b';
+      if(p.size===2&&Math.sin(f*45+p.a)>.15){g.fillRect(gx-2,gy,5,1);g.fillRect(gx,gy-2,1,5)}
+     }
      g.fillRect(Math.round(px/2),Math.round(py/2),p.size,p.size);
     }g.globalAlpha=1;
     if(kind==='light'){const step=Math.floor(arrived/particles.length*6);if(step>processed){processed=step;onCredit?.(step)}}
@@ -118,13 +125,13 @@ pixels=el=>runEffect(el,'burn',null,null);
 // Production reward presentation, callable with an isolated fictitious counter.
 async function rewardVisual({xp,start,today,goal,doneCount,kind,crossed,onCross}){
  const original=root.querySelector('.mission'),counter=root.querySelector('.xp35');
- DeckUI35.scoreUpdate(root,start,goal,Math.max(0,doneCount-(kind==='complete'?1:0)));
- if(s.settings.effects&&s.settings.ev){duck();soundtrack.volume=Math.min(1,s.settings.mv/100)*.12}
+ DeckUI35.scoreUpdate(root,start,goal,Math.max(0,doneCount-(kind==='complete'?1:0)));window.Deck39?.rewardStart(root,xp);
+ if(s.settings.effects&&s.settings.ev){duck();if(window.DeckAudio39)window.DeckAudio39.cue('reward');else soundtrack.volume=Math.min(1,s.settings.mv/100)*.12}
  const note=i=>{if(window.Deck38){window.Deck38.sound('reward',original?.dataset.material||'classic',xp,false,i);return}if(s.settings.effects&&s.settings.ev)audio().then(()=>tone(440*Math.pow(2,i/7),ac.currentTime,.12,s.settings.ev/100*.38,'triangle')).catch(()=>{})};
  try{
-  await runEffect(original,'light',counter,i=>{DeckUI35.scoreUpdate(root,start+Math.round(xp*i/6),goal,i===6?doneCount:undefined);note(i)});
+  await runEffect(original,'light',counter,i=>{DeckUI35.scoreUpdate(root,start+Math.round(xp*i/6),goal,i===6?doneCount:undefined);note(i);window.Deck39?.rewardTick(root,i)});
   DeckUI35.scoreUpdate(root,today,goal,doneCount);
-  if(crossed){onCross?.();if(s.settings.effects&&s.settings.ev)sound(75);if(counter&&DeckMotion.enabled()){counter.closest('.score35')?.classList.add('goal-flash17');await new Promise(r=>setTimeout(r,500))}}
+  if(crossed){onCross?.();window.Deck39?.celebrateGoal(root);if(s.settings.effects&&s.settings.ev)sound(75);if(counter&&DeckMotion.enabled()){counter.closest('.score35')?.classList.add('goal-flash17');await new Promise(r=>setTimeout(r,500))}}
  }finally{/* Original stays hidden until its caller closes/replaces the modal. */}
 }
 celebrate=async function(m,h){

@@ -1,7 +1,7 @@
-LE DECK TEST — BÊTA 38 (candidate)
+LE DECK TEST — BÊTA 39 (candidate)
 1. Sur le PC, ouvrir GitHub Desktop, sélectionner le dépôt Le-Deck-Test (pas le dépôt stable).
 2. Décompresser l'archive dans un dossier temporaire. Copier TOUT le contenu, y compris .github, à la racine du clone local du dépôt Test et accepter les remplacements. Ne pas supprimer .git. Aucun sous-dossier de ressources à créer.
-3. Vérifier la branche du dépôt Test utilisée pour GitHub Pages et le workflow. Commit avec « Beta 38 — forge et matières », puis Push origin. La branche main du dépôt stable doit rester inchangée.
+3. Vérifier la branche du dépôt Test utilisée pour GitHub Pages et le workflow. Commit avec « Beta 39 — échéances et audio », puis Push origin. La branche main du dépôt stable doit rester inchangée.
 4. Sur GitHub, ouvrir Actions > Deck QA. Vérifier les résultats Chromium/WebKit ; télécharger le rapport si rouge. Ne pas déclarer la version stable sur un simple succès CI.
-5. Sur iPhone, fermer complètement les anciennes fenêtres de l'application Test puis rouvrir le raccourci usuel : https://plopk.github.io/Le-Deck-Test/index.html . Vérifier dans Réglages « Deck Test — bêta 38 ». Si la version précédente reste affichée, attendre la publication Pages puis fermer/rouvrir les fenêtres de cette origine. Ne pas effacer les données du site.
-6. Tester VALIDATION_IPHONE_BETA38.txt. Export de sécurité conseillé avant chaque mise à jour ; même origine et clé de stockage, réimport inutile si les données sont présentes.
+5. Sur iPhone, fermer complètement les anciennes fenêtres de l'application Test puis rouvrir le raccourci usuel : https://plopk.github.io/Le-Deck-Test/index.html . Vérifier dans Réglages « Deck Test — bêta 39 ». Si la version précédente reste affichée, attendre la publication Pages puis fermer/rouvrir les fenêtres de cette origine. Ne pas effacer les données du site.
+6. Tester VALIDATION_IPHONE_BETA39.txt. Export de sécurité conseillé avant chaque mise à jour ; même origine et clé de stockage, réimport inutile si les données sont présentes.

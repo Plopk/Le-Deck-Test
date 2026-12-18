@@ -52,3 +52,6 @@ Rubans lumineux (shader original) et choix du fond; animation visible du titre T
 
 ## 38 — 18 décembre 2026
 Forge lumineuse de création, carte réactive, consultation distribuée, signatures audio physiques et magiques, récompenses XP et combustion sonore, test fictif enrichi. Réglages et version 38. Règles, ressources et carte au repos inchangées.
+
+## 39 — candidate
+Échéance progressive, urgence dynamique, annulation dernière validation, retours XP/objectif, fonds et palettes supplémentaires, titres matière, logo oscillant, prévisualisation nettoyée, mixage et trois sons originaux, réparation périphérique de cinq sprites, QA. Base 38 et historique maintenus ; pas de publication stable.

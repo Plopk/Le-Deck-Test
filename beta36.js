@@ -75,7 +75,7 @@ render=function(){
   if(selecting){$('select')?.remove();const bar=main.querySelector('.selection-bar');if(bar){for(const b of [...bar.children])nav.append(b);bar.remove()}}
   else if($('select'))nav.append($('select'));
   actions?.remove();
- }else{swapHeading(view==='stats'?'Statistiques':'Réglages');if(view==='settings'){main.querySelector('h2')?.remove();if($('deck-version')){$('deck-version').textContent='Deck Test — bêta 38';$('deck-version').classList.add('version36')}if(main.querySelector('p small'))main.querySelector('p small').textContent='Bêta 38 · Données locales, sans synchronisation automatique.';}}
+ }else{swapHeading(view==='stats'?'Statistiques':'Réglages');if(view==='settings'){main.querySelector('h2')?.remove();if($('deck-version')){$('deck-version').textContent='Deck Test — bêta 39';$('deck-version').classList.add('version36')}if(main.querySelector('p small'))main.querySelector('p small').textContent='Bêta 39 · Données locales, sans synchronisation automatique.';}}
 };
 // Remove moved controls before any render to avoid duplicate IDs. Keep back/stats/settings original listeners.
 const render36=render;

@@ -1,7 +1,7 @@
 /* Beta 37: independent home background preference and visible title accents. */
 (()=>{
  const body=document.body,main=$('main');
- const pref=()=>s.settings.homeBackground37==='swirl'?'swirl':'ribbons';
+ const pref=()=>['swirl','jade','twilight'].includes(s.settings.homeBackground37)?s.settings.homeBackground37:'ribbons';
  function apply(){body.dataset.homeBg37=pref();}
  const priorSettings=settings;
  settings=function(){
@@ -10,7 +10,7 @@
   const heading=document.createElement('h3');heading.textContent='Fond de l’accueil';
   const label=document.createElement('label');label.textContent='Animation du fond';
   const select=document.createElement('select');select.id='home-bg37';
-  for(const [value,name] of [['ribbons','Rubans lumineux'],['swirl','Tourbillon précédent']]){const opt=document.createElement('option');opt.value=value;opt.textContent=name;select.append(opt)}
+  for(const [value,name] of [['ribbons','Rubans lumineux'],['swirl','Tourbillon précédent'],['jade','Aurore émeraude'],['twilight','Crépuscule corail']]){const opt=document.createElement('option');opt.value=value;opt.textContent=name;select.append(opt)}
   select.value=pref();select.onchange=()=>{s.settings.homeBackground37=select.value;save();apply()};
   label.append(select);panel.append(heading,label);
   main.querySelector('.palette28')?.after(panel);

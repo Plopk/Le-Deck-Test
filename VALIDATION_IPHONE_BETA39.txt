@@ -1,0 +1,10 @@
+BÊTA 39 — vérification iPhone
+1. Réglages : version 39 ; anciennes missions, XP et historique intacts.
+2. Volume musique : 100 → 0 → 50, écouter la variation ; effets volume réglable, écouter forge, accomplissement et suppression avec musique active. Désactiver effets et vérifier silence des cues.
+3. Créer une mission avec échéance demain : braises fortes sur l'accueil, la ligne et la grande carte, libellé Échéance demain. Modifier date à aujourd'hui puis à 6 mois ; critique puis disparition. Effacer l'échéance ; urgence manuelle indépendante.
+4. Forge toujours lumineuse du bas vers le haut et attend le toucher ; aucun changement du dessin de carte.
+5. Accomplir une mission, vérifier compteur pendant absorption, lumière, son, puis Annuler sous 5 s ; contrôler XP, historique, statut. Tester aussi une récurrente et une étape.
+6. Modifier carte : aperçu illustration sans bande blanche ; vérifier icône générique et illustrations papier/divers/social/sport.
+7. Réglages : 7 palettes, 4 fonds indépendants. Tester Jade impérial. Titre légèrement mobile comme une carte, titres des listes distincts ; pas de clignotement.
+8. Test rapide fictif : forge, accomplissement, combustion sans toucher les données.
+9. Si défaut noter capture/vidéo, écran, catégorie, réglages audio/animation et résultat. Ne pas effacer les données du site.

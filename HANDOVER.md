@@ -72,3 +72,6 @@ Archive autonome issue de 36, déploiement Test seulement. Lire PLAN_BETA37.md, 
 
 ## Bêta 38 — reprise
 Base 37 intacte. Decisions utilisateur dans PLAN_BETA38.md. Code nouveau beta38.js/css, adaptation beta36.js pour test matière/urgence/version, effects35.js pour finesse et notes. Ne pas publier sur le dépôt stable. Voir VALIDATION_IPHONE_BETA38.txt. Garder les anciennes versions et données. Retour haptique reporté; iPhone réel indispensable pour validation perceptive.
+
+## Bêta 39
+Base 38 conservée. Lire PLAN_BETA39 et VALIDATION_IPHONE_BETA39.txt. Archiver version et rapport, installer dans dépôt Test seulement. Ne pas supprimer .git ni effacer données Safari. Clé deck-test-v2-beta16. Ne pas intégrer de nouveaux sprites avant approbation visuelle. Limites des tests détaillées dans TESTS.md.

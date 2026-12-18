@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const key='deck-test-v2-beta16';
-test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(4);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 38');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
+test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(7);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 39');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
 test('Création, rechargement et grande carte',async({page},info)=>{await page.goto('/');await page.locator('#add').click();await expect(page.locator('.create27')).toBeVisible();await page.screenshot({path:info.outputPath('creation.png')});await page.locator('#quick').fill('Mission QA');await page.locator('#submit').click();await expect(page.locator('.mission[role=button]')).toBeVisible();await page.waitForTimeout(2000);await expect(page.locator('.mission[role=button]')).toBeVisible();await page.locator('.mission[role=button]').click();await expect(page.locator('.category23').first()).toBeVisible({timeout:10000});await page.reload();await page.locator('.category23').first().click();await page.locator('[data-card]').filter({hasText:'Mission QA'}).click();await expect(page.locator('.mission')).toBeVisible();await page.screenshot({path:info.outputPath('carte.png')});expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.some(m=>m.title.includes('Mission QA')),key)).toBeTruthy();});
 test('Cache et démarrage hors ligne',async({page})=>{
   const {spawn}=require('node:child_process');
@@ -137,7 +137,7 @@ test('Bêta 36 : navigation, score commun et réglages compacts',async({page},in
  const today=page.locator('[data-tab=today]');expect(await today.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBeTruthy();
  await page.locator('[data-tab=history]').click();await expect(page.locator('#hist')).toBeVisible();
  await page.locator('#back34').click();await page.locator('#options23').click();await expect(page.locator('header h1')).toHaveText('Réglages');expect(await count()).toBe(1);
- await expect(page.locator('.score35')).toHaveCount(0);await expect(page.locator('.paletteChoice28')).toHaveCount(4);
+ await expect(page.locator('.score35')).toHaveCount(0);await expect(page.locator('.paletteChoice28')).toHaveCount(7);
  expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');
  await expect(page.locator('#track option')).toHaveCount(5);await expect(page.locator('#music')).toHaveAttribute('role','switch');
  await page.locator('#track').selectOption('music-prisme.wav');await page.reload();await page.locator('#options23').click();await expect(page.locator('#track')).toHaveValue('music-prisme.wav');
@@ -241,4 +241,36 @@ test('Bêta 38 : synthèse audio réelle et respect du réglage effets',async({p
  await expect.poll(()=>page.evaluate(()=>window.audio38.osc)).toBeGreaterThan(0);await expect.poll(()=>page.evaluate(()=>window.audio38.noise)).toBeGreaterThan(0);
  await page.locator('#close').click();await page.locator('#effects').uncheck();
  const before=await page.evaluate(()=>({...window.audio38}));await page.locator('#test-card36').click();await page.waitForTimeout(300);expect(await page.evaluate(()=>window.audio38)).toEqual(before);await page.locator('#close').click();
+});
+
+test('Bêta 39 : échéance persistante, urgence et annulation',async({page},info)=>{
+ await seed35(page);
+ const tomorrow=await page.evaluate(()=>{let d=new Date();d.setDate(d.getDate()+1);return DeckDeadline39.localDay(d)});
+ await page.locator('#add').click();await page.locator('#quick').fill('Échéance QA');await page.locator('#deadline39').fill(tomorrow);await page.locator('#submit').click();
+ await expect(page.locator('#modal')).toHaveAttribute('data-forge38','ready',{timeout:10000});await page.locator('.mission[role=button]').click();
+ await expect(page.locator('[data-group=classic]')).toHaveAttribute('data-urgency39','4');await page.reload();
+ await page.locator('[data-group=classic]').click();const b=page.locator('[data-card]').filter({hasText:'Échéance QA'});await expect(b).toContainText('Échéance demain');await b.click();
+ await expect(page.locator('.mission')).toHaveAttribute('data-urgency39','4');await page.screenshot({path:info.outputPath('deadline.png')});
+ const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ await page.locator('#done').click();await expect(page.locator('.undo39 button')).toBeVisible({timeout:10000});await page.locator('.undo39 button').click();
+ const after=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);expect(after.missions).toEqual(before.missions);expect(after.history).toEqual(before.history);
+});
+test('Bêta 39 : son événementiel et curseur gain musical',async({page})=>{
+ await seed35(page);await page.locator('#options23').click();await page.locator('#music').check();await page.locator('#effects').check();
+ await page.locator('#mv').focus();await page.locator('#mv').press('Home');await expect.poll(()=>page.evaluate(()=>DeckAudio39.musicValue)).toBeLessThan(.02);
+ await page.locator('#mv').press('End');await expect.poll(()=>page.evaluate(()=>DeckAudio39.musicValue)).toBeGreaterThan(.9);
+ await page.locator('#test-forge38').click();await expect(page.locator('#modal')).toHaveAttribute('data-forge38','ready',{timeout:10000});await page.locator('.mission[role=button]').click();
+ for(const [button,k] of [['#test-light36','reward'],['#test-burn36','burn']]){await page.locator('#test-card36').click();await page.locator(button).click();await expect(page.locator('#modal')).not.toHaveAttribute('open','',{timeout:10000});expect(await page.evaluate(k=>DeckAudio39.counts[k],k)).toBeGreaterThan(0)}
+ expect(await page.evaluate(()=>DeckAudio39.counts.forge)).toBeGreaterThan(0);
+ expect(await page.evaluate(()=>DeckAudio39.failed)).toEqual({forge:0,reward:0,burn:0});
+});
+test('Bêta 39 : annuler une récurrente et une étape',async({page})=>{
+ const data=fixture();data.settings.anim=false;data.missions.push({id:'qa-steps',title:'Étapes QA',type:'major',effort:'Chiant',xp:200,mode:'steps',steps:['Un','Deux'],step:0,requires:[],created:'2026-12-17'});
+ await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data))},{key,data});await page.goto('/');
+ const state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ for(const [category,id] of [['permanent','qa-gold'],['major','qa-steps']]){
+  await page.locator('[data-group='+category+']').click();await page.locator('[data-card="'+id+'"]').click();const before=await state();
+  await page.locator('#done').click();await expect(page.locator('.undo39 button')).toBeVisible({timeout:8000});await page.locator('.undo39 button').click();
+  const after=await state();expect(after.missions).toEqual(before.missions);expect(after.history).toEqual(before.history);await page.locator('#back34').click();
+ }
 });

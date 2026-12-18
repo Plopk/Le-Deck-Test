@@ -55,3 +55,8 @@ Les demandes validées sont intégrées dans le candidat : header/score provisoi
 - [ ] Validation iPhone : animation sans clignotement, réaction au doigt, plaisir sonore et mixage, performances.
 - [ ] Retour haptique : non intégré en l'absence de garantie de support PWA/iPhone.
 - [ ] Fonds supplémentaires, variations sonores et matières : à réévaluer après usage.
+
+## Retour 38 / candidate 39
+- À faire valider sur iPhone : nouveau contrôle volume, sons des trois événements (perception), intensité braises avant échéance, titre et fonds, lisibilité listes, lumière et annulation.
+- Icônes : cinq fichiers isolés nettoyés ; proposer et valider avant intégration rendez-vous, voyage, banque, apprentissage, musique, entretien auto, électricité, vêtements, animaux, événements, repos, démarches numériques, randonnée et photo. Ne pas remplacer les dessins validés.
+- Conservation : forge validée, dictée validée, fond rubans validé. Futur : haptique, enrichissement sonore/variations et optimisation perceptive quand utile.

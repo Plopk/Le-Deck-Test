@@ -63,3 +63,11 @@ Critères définis : version/cache corrects, ressources disponibles, conservatio
 - Comparaison visuelle des captures de la carte Mission QA avant/après, captures de forge partielle et terminée ; dessin de la carte préservé. Les captures n'établissent pas une absence de flash sur Safari réel.
 - WebKit 26 Playwright : téléchargement réussi, lancement bloqué par libgtk-4.so.1, libgraphene-1.0.so.0 et libwoff2dec.so.1.0.2 manquantes. Aucun scénario WebKit local exécuté. CI WebKit conservée, à lancer sur le dépôt Test. Qualité perceptive des sons, performances, tactile/iPhone Safari réel à vérifier.
 - Synthèse sonore vérifiée techniquement, pas d'écoute physique. Les ressources et fichiers moteur protégés sont comparés SHA256 à la bêta 37, sans changement. Aucun changement de dépôt stable.
+
+## Bêta 39 — 18 décembre 2026
+- npm test : contrôles historiques et échéances (date civile, fenêtre progressive, veille/jour J, ancien format), WAV et cache : réussis.
+- Chromium réel profil iPhone sur HTTP : premier passage ciblé 2/2 (création date, après rechargement, urgence, annulation et comparaison JSON missions/historique ; gain musical 0–100 et déclenchement des trois médias sans rejet de lecture). Qualité sonore perceptive non attestée. 
+- Contrôle pixel : seuls composants périphériques identifiés supprimés ; aucun des autres pixels des cinq PNG modifié. Originaux dans 38. Forge de 38 non réécrite, seul branchement audio évolue.
+- Passage complet Chromium : 19/19 réussis (3,2 min) ; en sus scénario récurrente + étape réussi (1/1). Après dernier affinage CSS des flammes, scénario échéance/annulation relancé avec succès (1/1). Total 20 scénarios distincts positifs ; pas de passage intégral de 20 sur le dernier CSS.
+- Comparaison visuelle côte à côte 38/39 : grande carte inchangée hormis nettoyage des pixels, titre et illustration toujours aux mêmes positions ; capture finale des flammes d'échéance examinée. 
+- WebKit local : binaire absent ; aucun test exécuté. Workflow GitHub Actions conserve WebKit et Chromium. Safari iPhone et perception sonore restent à valider. Pas de nouvelle distorsion thermique GPU.

@@ -40,3 +40,6 @@ Conserver les validations iPhone 36 et ne pas altérer les cartes, barèmes, sto
 
 ## Bêta 38 — décisions impératives
 D physique + magique, C matière et puissance, C carte réactive. Forge lumineuse ascendante et attente sans durée limite ; seul toucher/activation clavier fait disparaître la carte créée. Ne modifier ni visage des cartes ni règles XP/stockage. Ni laboratoire permanent ni nouvelle mécanique ; seul test fictif en Réglages, sans écriture de données. Validation perceptive, audio et fluidité à effectuer sur iPhone.
+
+## Bêta 39
+Préserver la forge validée de 38 et la grande carte. Échéance facultative indépendante des XP et de l'urgence manuelle ; aucune notification. Annulation de la dernière validation uniquement, 5 s après effet et restauration exacte de l'état. Son et animation testables séparément. Ne pas supprimer une ressource validée ; seuls les pixels périphériques confirmés parasites des cinq sprites listés dans PLAN_BETA39.md sont retirés, originaux dans 38. Les nouveaux sprites restent à valider visuellement. Ne pas déclarer Safari ou écoute physique testés.
