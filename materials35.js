@@ -25,16 +25,41 @@ glCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();r=null;mode=
 function paint(t){
  if(r){try{r.draw(mat,t,[0,0]);ctx.clearRect(0,0,w,h);ctx.drawImage(glCanvas,0,0)}catch{r=null;mode='raster'}}
  if(!r){for(let i=0;i<w*h;i++){let p=i*4,[a,b,c]=pixel([original.data[p],original.data[p+1],original.data[p+2]],(i%w+.5)/w,1-(Math.floor(i/w)+.5)/h,t);image.data[p]=a;image.data[p+1]=b;image.data[p+2]=c;image.data[p+3]=255}ctx.putImageData(image,0,0);}
- document.body.style.setProperty('--poly35','url("'+out.toDataURL('image/png')+'")');
+ paintTargets();
  document.body.dataset.material35=mode;
 }
+// Each destination has a persistent canvas. No changing data URL or text background-clip.
+function targets(){
+ return [...document.querySelectorAll('body[data-view=list][data-category34=major] .line:not(.locked),body[data-view=list][data-category34=major] .category-text35,#modal[open] .hd-card[data-material=major]:not(.effect-copy35) .hd-surface')];
+}
+function paintTargets(){
+ for(const target of targets()){
+  const text=target.classList.contains('category-text35'),row=target.classList.contains('line');
+  let c=target.querySelector(':scope > canvas.poly36');
+  if(!c){c=document.createElement('canvas');c.className='poly36';c.setAttribute('aria-hidden','true');target.prepend(c);target.classList.add('poly36-ready')}
+  const cw=text?Math.max(1,Math.ceil(target.clientWidth*2)):w,ch=text?Math.max(1,Math.ceil(target.clientHeight*2)):h;
+  if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;
+  const g=c.getContext('2d');if(!g)continue;
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,cw,ch);g.imageSmoothingEnabled=false;
+  if(text){
+   const style=getComputedStyle(target);g.font=style.fontWeight+' '+(parseFloat(style.fontSize)*2)+'px '+style.fontFamily;
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(target.textContent,cw/2,ch/2,cw);
+   g.globalCompositeOperation='source-in';g.drawImage(out,0,0,cw,ch);g.globalCompositeOperation='source-over';
+  }else{
+   g.drawImage(out,0,0,cw,ch);
+   if(row){const shade=g.createLinearGradient(0,0,0,ch);shade.addColorStop(0,'#ffffff44');shade.addColorStop(1,'#ffffff18');g.fillStyle=shade;g.fillRect(0,0,cw,ch)}
+  }
+ }
+}
+let previousTargets=[];
 function frame(now){
- requestAnimationFrame(frame);const root=$('modal'),enabled=DeckMotion.enabled(),active=(view==='list'&&group==='major'&&!root.open)||(root.open&&!!root.querySelector('.hd-card[data-material=major]'));
- if(document.hidden||!active){last=null;hadTarget=false;return}
+ requestAnimationFrame(frame);const enabled=DeckMotion.enabled(),active=targets();
+ if(document.hidden||!active.length){last=null;hadTarget=false;previousTargets=[];return}
+ const changed=active.length!==previousTargets.length||active.some((el,i)=>el!==previousTargets[i]);
  if(last!==null&&enabled)elapsed+=Math.min(.10,(now-last)/1000);last=now;
- if(!hadTarget||lastEnabled!==enabled||enabled&&now-lastDraw>=50){paint(enabled?elapsed:0);lastDraw=now;lastEnabled=enabled;hadTarget=true;}
+ if(!hadTarget||changed||lastEnabled!==enabled||enabled&&now-lastDraw>=50){paint(enabled?elapsed:0);lastDraw=now;lastEnabled=enabled;hadTarget=true;previousTargets=active;}
 }
 paint(0);
-window.DeckMaterials35=Object.freeze({mat,pixel,paint,get mode(){return mode}});
+window.DeckMaterials35=Object.freeze({mat,pixel,paint,refresh:paintTargets,get mode(){return mode}});
 requestAnimationFrame(frame);
 })();

@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const key='deck-test-v2-beta16';
-test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(8);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 35');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
+test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(4);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 36');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
 test('Création, rechargement et grande carte',async({page},info)=>{await page.goto('/');await page.locator('#add').click();await expect(page.locator('.create27')).toBeVisible();await page.screenshot({path:info.outputPath('creation.png')});await page.locator('#quick').fill('Mission QA');await page.locator('#submit').click();await expect(page.locator('.mission[role=button]')).toBeVisible();await page.waitForTimeout(2000);await expect(page.locator('.mission[role=button]')).toBeVisible();await page.locator('.mission[role=button]').click();await expect(page.locator('.category23').first()).toBeVisible({timeout:10000});await page.reload();await page.locator('.category23').first().click();await page.locator('[data-card]').filter({hasText:'Mission QA'}).click();await expect(page.locator('.mission')).toBeVisible();await page.screenshot({path:info.outputPath('carte.png')});expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.some(m=>m.title.includes('Mission QA')),key)).toBeTruthy();});
 test('Cache et démarrage hors ligne',async({page})=>{
   const {spawn}=require('node:child_process');
@@ -74,20 +74,20 @@ async function seed35(page){
 }
 test('Matières, shader partagé animé et couleurs fonctionnelles',async({page},info)=>{
  await seed35(page);
- await expect(page.locator('.brand35')).toHaveText('LE DECK');
+ await expect(page.locator('.todo-brand36 img')).toHaveAttribute('alt','TO-DO');
  await expect(page.locator('.score35 .xp35')).toHaveText('0');
  await expect(page.locator('[data-group=classic] .embers35 i')).toHaveCount(8);
  await page.locator('[data-group=major]').click();
  await expect(page.locator('.category-text35')).toHaveText('Chantiers');
  await expect(page.locator('body')).toHaveAttribute('data-material35',/^(webgl|raster)$/);
- const texture=()=>page.evaluate(()=>document.body.style.getPropertyValue('--poly35'));
- const before=await texture();expect(before.length).toBeGreaterThan(50);
- await expect.poll(texture).not.toBe(before);
+ const texture=()=>page.locator('.line .poly36').first().evaluate(c=>c.toDataURL());
+ const before=await texture();expect(before.length).toBeGreaterThan(50);await page.locator('.line .poly36').first().evaluate(c=>c.dataset.probe='stable');
+ await expect.poll(texture).not.toBe(before);await expect(page.locator('.line .poly36').first()).toHaveAttribute('data-probe','stable');
  await page.screenshot({path:info.outputPath('liste-polychrome.png')});
  // Click on a row outside its text button.
  await page.locator('.line .rowxp').click();
  await expect(page.locator('.hd-card[data-material=major]')).toBeVisible();
- const b=await page.locator('.hd-card[data-material=major] .hd-surface').evaluate(x=>getComputedStyle(x).backgroundImage);
+ const b=await page.locator('.hd-card[data-material=major] .hd-surface .poly36').evaluate(c=>c.toDataURL());
  expect(b).toContain('data:image/png');await page.screenshot({path:info.outputPath('carte-polychrome.png')});
  await page.locator('#close').click();await page.locator('#back34').click();
  await page.locator('[data-group=permanent]').click();await page.locator('[data-card="qa-gold"]').click();
@@ -114,8 +114,70 @@ test('Combustion progressive, suppression et persistance',async({page},info)=>{
 test('Animations désactivées et sauvegarde des réglages',async({page})=>{
  await seed35(page);await page.locator('#options23').click();await page.locator('#anim').uncheck();
  await page.locator('#back34').click();await page.locator('[data-group=major]').click();
- const texture=()=>page.evaluate(()=>document.body.style.getPropertyValue('--poly35'));
+ const texture=()=>page.locator('.line .poly36').first().evaluate(c=>c.toDataURL());
  await expect(page.locator('body')).not.toHaveClass(/motion-on/);
  const a=await texture();await page.waitForTimeout(500);expect(await texture()).toBe(a);
  await page.reload();expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.anim,key)).toBe(false);
+});
+
+test('Bêta 36 : navigation, score commun et réglages compacts',async({page},info)=>{
+ await seed35(page);
+ const count=()=>page.locator('nav button:visible').count();
+ await expect(page.locator('.todo-brand36 img')).toBeVisible();
+ await page.locator('#stats23').click();await expect(page.locator('header h1')).toHaveText('Statistiques');expect(await count()).toBe(1);
+ await expect(page.locator('#main .score35')).toHaveCount(1);await expect(page.locator('#main progress')).toHaveCount(0);
+ const today=page.locator('[data-tab=today]');expect(await today.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBeTruthy();
+ await page.locator('[data-tab=history]').click();await expect(page.locator('#hist')).toBeVisible();
+ await page.locator('#back34').click();await page.locator('#options23').click();await expect(page.locator('header h1')).toHaveText('Réglages');expect(await count()).toBe(1);
+ await expect(page.locator('.score35')).toHaveCount(0);await expect(page.locator('.paletteChoice28')).toHaveCount(4);
+ expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');
+ await expect(page.locator('#track option')).toHaveCount(5);await expect(page.locator('#music')).toHaveAttribute('role','switch');
+ await page.locator('#track').selectOption('music-prisme.wav');await page.reload();await page.locator('#options23').click();await expect(page.locator('#track')).toHaveValue('music-prisme.wav');
+ await page.screenshot({path:info.outputPath('reglages36.png')});
+ await page.locator('#back34').click();await page.locator('[data-group=classic]').click();expect(await count()).toBe(2);
+ await expect(page.locator('header .score35')).toHaveCount(1);await expect(page.locator('nav #select')).toBeVisible();
+ await page.locator('#select').click();expect(await count()).toBe(2);await expect(page.locator('nav #confirm')).toBeVisible();
+ await page.locator('#cancel-select').click();await expect(page.locator('nav #select')).toBeVisible();
+});
+test('Bêta 36 : critères automatiques et sélection exclusive',async({page},info)=>{
+ await seed35(page);await page.locator('#add').click();
+ await expect(page.locator('#artpreview')).toBeHidden();await expect(page.locator('#xp')).toBeHidden();
+ await page.locator('#quick').fill('Récurrent QA');
+ await page.locator('.choices27 [data-value=permanent]').click();
+ await expect(page.locator('.choices27 [aria-pressed=true]')).toHaveCount(1);
+ await expect(page.locator('.choices27 [data-value=permanent]')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#effort').selectOption('Chiant');await expect(page.locator('#xp')).toHaveValue('200');
+ await page.screenshot({path:info.outputPath('creation36.png')});
+ await page.locator('#submit').click();await page.locator('.mission[role=button]').click();
+ expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.find(m=>m.title==='Récurrent QA')?.xp,key)).toBe(200);
+ await page.locator('#add').click();await page.locator('#quick').fill('Chantier QA neuf');await page.locator('.choices27 [data-value=major]').click();
+ await page.locator('#mode').selectOption('session');await page.locator('#effort').selectOption('Tranquille');await expect(page.locator('#xp')).toHaveValue('500');await expect(page.locator('#unit')).toHaveValue('100');await expect(page.locator('#unit')).toBeHidden();
+ await page.locator('#submit').click();await page.locator('.mission[role=button]').click();
+ expect(await page.evaluate(k=>{const m=JSON.parse(localStorage.getItem(k)).missions.find(m=>m.title==='Chantier QA neuf');return [m?.xp,m?.unit,m?.mode]},key)).toEqual([500,100,'session']);
+});
+test('Bêta 36 : carte de test isolée, effets de production et stockage inchangé',async({page},info)=>{
+ await seed35(page);await page.locator('#options23').click();
+ const saved=()=>page.evaluate(k=>localStorage.getItem(k),key),before=await saved();
+ for(const kind of ['light','burn']){
+  await page.locator('#test-card36').click();await expect(page.locator('.test-note36')).toBeVisible();await expect(page.locator('#modal .xp35')).toHaveText('0');
+  await page.locator('#test-'+kind+'36').click();await expect(page.locator('.effect-running35 .effect-copy35')).toBeVisible();
+  await page.screenshot({path:info.outputPath('test-'+kind+'.png')});
+  await expect(page.locator('#modal')).not.toHaveAttribute('open','',{timeout:10000});
+  expect(await saved()).toBe(before);
+ }
+ await page.locator('#anim').uncheck();const off=await saved();
+ await page.locator('#test-card36').click();await page.locator('#test-light36').click();await expect(page.locator('#modal')).not.toHaveAttribute('open','');
+ expect(await saved()).toBe(off);
+});
+
+test('Bêta 36 : conservation des données, audio et largeur réduite',async({page})=>{
+ const data=fixture();data.history=[{id:'old',title:'Mission passée',date:'2026-12-17',xp:350,kind:'complete',art:'card',suit:'♠'}];data.settings.goal=2400;data.settings.mv=42;data.settings.ev=65;
+ await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data))},{key,data});
+ await page.setViewportSize({width:320,height:700});await page.goto('/');
+ const stored=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ expect(stored.history).toEqual(data.history);expect(stored.missions.map(m=>[m.id,m.xp])).toEqual(data.missions.map(m=>[m.id,m.xp]));expect(stored.settings.goal).toBe(2400);
+ const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+ expect(await fit()).toBe(true);await page.locator('#stats23').click();expect(await fit()).toBe(true);await page.locator('#back34').click();await page.locator('#options23').click();expect(await fit()).toBe(true);
+ for(const name of ['music-veille.wav','music-prisme.wav']){const dur=await page.evaluate(name=>new Promise((resolve,reject)=>{const a=new Audio('./'+name);a.onloadedmetadata=()=>resolve(a.duration);a.onerror=()=>reject(Error('Audio illisible '+name));}),name);expect(dur).toBeGreaterThan(30);}
+ await page.locator('#back34').click();await page.locator('[data-group=major]').click();expect(await fit()).toBe(true);
 });

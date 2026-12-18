@@ -2,7 +2,7 @@
   "name": "deck-qa",
   "private": true,
   "scripts": {
-    "test": "node test-rules.cjs && node test.mjs && node test-audit.cjs && node test-update.cjs && node test-effects35.cjs",
+    "test": "node test-rules.cjs && node test.mjs && node test-audit.cjs && node test-update.cjs && node test-effects35.cjs && node test-beta36.cjs",
     "test:browser": "playwright test"
   },
   "devDependencies": {

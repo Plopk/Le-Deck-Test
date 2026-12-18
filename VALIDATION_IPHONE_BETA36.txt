@@ -1,0 +1,23 @@
+Résultats iPhone — bêta 36 (OK / Défaut / Non testé)
+Version et données :
+- Réglages indique « Deck Test — bêta 36 » :
+- Missions, XP, historique et réglages existants conservés :
+Accueil :
+- Titre TO-DO Braise, animation légère, fond actuel et urgence conservés :
+- Compteur XP et boutons inchangés :
+Navigation :
+- Stats et réglages : Retour seul en bas, titre lisible, aucun XP dans réglages :
+- Aujourd’hui non tronqué ; jauge identique à l’accueil :
+- Dans les trois catégories : XP en haut, Retour + Finir une tâche en bas ; sélection et annulation utilisables au pouce :
+Création :
+- Plus de bandeau Nouvelle mission, seule catégorie active colorée, titre et dictée accessibles ; XP non éditables, options utiles disponibles :
+- Révélation reste affichée jusqu'au toucher :
+Réglages :
+- Quatre palettes ; interrupteurs et curseurs cohérents, valeurs persistantes :
+- Veille d’arcade et Prisme nocturne dans les cinq pistes ; qualité sonore :
+- Créer une carte de test > Tester l’accomplissement / Tester la combustion ; aucune modification des vraies données :
+Matières et effets :
+- Polychrome fluide, sans clignotement (titre, ligne et grande carte) :
+- Scintillement doré et braises d'urgence toujours présents :
+- Dissolution et combustion progressives, score final correct :
+Remarques :

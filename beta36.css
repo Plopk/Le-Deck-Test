@@ -1,0 +1,66 @@
+/* Beta 36: changes confined to requested surfaces; original card material retained. */
+body[data-view=home] header h1 .todo-brand36{display:inline-flex!important;position:relative;align-items:center;justify-content:center;max-width:100%;margin:auto;width:min(290px,86vw)}
+body[data-view=home] header h1 .todo-brand36 img{display:block!important;width:min(230px,72vw)!important;height:auto!important;max-height:88px!important;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px #181815)}
+body[data-view=home] header h1 .title-embers36{display:block!important;position:absolute;inset:5px -5px;pointer-events:none}
+.title-embers36 i{display:block;width:3px;height:3px;background:#ffb36b;position:absolute;left:var(--x);top:var(--y);opacity:.28;box-shadow:0 0 2px #dd713b}
+body.motion-on .title-embers36 i{animation:titleEmber36 var(--duration) var(--delay) linear infinite}
+@keyframes titleEmber36{0%{opacity:0;transform:translateY(7px)}20%{opacity:.55}65%{opacity:.42}100%{opacity:0;transform:translateY(-13px)}}
+@media(prefers-reduced-motion:reduce){.title-embers36 i{animation:none!important}}
+body:not([data-view=home]) header{height:auto;min-height:60px;padding:8px 0;flex-shrink:0}
+body:not([data-view=home]) header .heading36{display:block;font:900 clamp(25px,8vw,33px)/1.15 system-ui,sans-serif;color:#f7ecd5;text-shadow:0 2px #8f6e45,0 4px #172225;text-align:center;margin:5px 0}
+header .list-score36{width:100%;max-width:480px}
+header h1[hidden],body[data-theme=custom]:not([data-view=home]) nav button[hidden]{display:none!important}
+body[data-theme=custom]:not([data-view=home]) nav{grid-template-columns:1fr!important}
+body[data-theme=custom][data-view=list] nav[data-mode36=list],body[data-theme=custom][data-view=list] nav[data-mode36=selection]{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)!important}
+body[data-theme=custom]:not([data-view=home]) nav :is(#select,#confirm,#cancel-select){min-height:56px!important;white-space:normal!important;overflow-wrap:normal;line-height:1.2!important;text-align:center;justify-content:center;flex-direction:row}
+body[data-view=list] #main{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+body[data-view=stats] #main,body[data-view=settings] #main{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+body[data-view=stats] .stats-tabs36{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important}
+body[data-theme=custom][data-view=stats] .stats-tabs36 button{min-width:0!important;white-space:nowrap!important;padding:8px 3px!important;font-size:clamp(11px,3.4vw,14px)!important;letter-spacing:0!important}
+body[data-view=stats] .stats-tabs36 button[aria-pressed=true]{outline:2px solid #e8c07a;outline-offset:-2px}
+body[data-view=stats] .score35{margin:12px 0}
+body[data-theme=custom][data-view=settings] #main{display:grid;gap:12px;align-content:start}
+.version36{font:600 12px system-ui;color:#c5c7be;text-align:center;margin:0}
+.settings-panel36{background:#263437;border:1px solid #53615b;border-radius:8px;box-shadow:0 3px #111719;padding:10px;display:grid;gap:8px;min-width:0}
+.settings-panel36 h3{margin:0 0 3px;color:#f0dfc0;font:800 15px/1.2 system-ui}
+body[data-view=settings] #main .settings-panel36 label{background:transparent!important;margin:0;padding:4px 0;min-width:0;font:650 14px/1.3 system-ui}
+body[data-view=settings] #main .settings-panel36 label select,body[data-view=settings] #main .settings-panel36 label input[type=number]{background:#182426!important;color:#f3ead7!important;border:1px solid #65746e!important;min-height:44px!important;margin:6px 0 0}
+body[data-view=settings] #main .switch36{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px!important}
+body[data-view=settings] #main .switch36 input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;clip-path:none!important;width:48px!important;height:28px!important;min-width:48px!important;min-height:28px!important;flex-shrink:0;border:1px solid #697977!important;border-radius:6px!important;background:#151e22!important;box-shadow:inset 0 2px #0f1919!important;position:relative;margin:0!important;padding:0!important}
+body[data-view=settings] #main .switch36 input[type=checkbox]::before{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#b8c0bd;border-radius:3px;box-shadow:0 2px #101719}
+body[data-view=settings] #main .switch36 input[type=checkbox]:checked{background:#256b50!important;border-color:#94af88!important}
+body[data-view=settings] #main .switch36 input[type=checkbox]:checked::before{left:23px;background:#ead9af}
+.range-head36{display:flex;justify-content:space-between;gap:8px;color:#e3ddcf}
+.range-head36 output{font-variant-numeric:tabular-nums;color:#f7d37c}
+body[data-view=settings] #main .range36 input[type=range]{appearance:none!important;-webkit-appearance:none!important;width:100%;min-height:44px!important;margin:0!important;background:transparent!important;box-shadow:none!important;border:none!important;padding:0!important}
+.range36 input[type=range]::-webkit-slider-runnable-track{height:8px;background:#121b1d;border:1px solid #62716c;border-radius:3px}
+.range36 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:24px;margin-top:-9px;border-radius:4px;background:#e6c076;border:1px solid #9a783b;box-shadow:0 2px #241e19}
+.range36 input[type=range]::-moz-range-track{height:8px;background:#121b1d;border:1px solid #62716c;border-radius:3px}
+.range36 input[type=range]::-moz-range-thumb{width:22px;height:24px;border:1px solid #9a783b;border-radius:4px;background:#e6c076}
+body[data-view=settings] #main .palette28{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.palette28 h3{grid-column:1/-1}
+body[data-theme=custom] .palette28 .paletteChoice28{min-width:0;display:grid!important;justify-content:center;justify-items:center;gap:5px;padding:7px 4px!important;min-height:58px!important;font-size:12px!important;white-space:normal!important;text-align:center}
+body[data-view=settings] #main #test-card36{background:#275d9c!important}
+.test-note36{text-align:center;font-size:12px;color:#f5d17c;margin:0}
+.test-actions36{display:grid!important;grid-template-columns:1fr;gap:10px}
+body[data-theme=custom] #test-light36{background:var(--positive35)!important}
+body[data-theme=custom] #test-burn36{background:var(--delete35)!important}
+/* Original inputs stay for the existing rule engine, cannot be edited manually. */
+.editor36 .xp-hidden36,.editor36 #artpreview[hidden]{display:none!important}
+body[data-theme=custom][data-button-palette] .create27 .choices27 button[aria-pressed=false]{background:#4b5458!important;color:#e4e6e5!important;outline:none!important;opacity:.85}
+body[data-theme=custom][data-button-palette] .create27 .choices27 button[data-value=classic][aria-pressed=true]{background:var(--b28-classic)!important}
+body[data-theme=custom][data-button-palette] .create27 .choices27 button[data-value=permanent][aria-pressed=true]{background:var(--b28-recurring)!important}
+body[data-theme=custom][data-button-palette] .create27 .choices27 button[data-value=major][aria-pressed=true]{background:var(--b28-major)!important}
+body[data-theme=custom][data-button-palette] .create27 .choices27 button[aria-pressed=true]{outline:2px solid #f1dfb8!important;outline-offset:-3px}
+body[data-theme=custom][data-button-palette] .create27 .choices27 button[aria-pressed=true]::after{content:' ✓';color:#fff4d8}
+/* Stable material destinations; native text remains in the accessibility tree. */
+body[data-view=list][data-theme=custom][data-category34=major] .line:not(.locked){background:#d6a5a9!important;background-image:none!important;isolation:isolate}
+body[data-view=list][data-category34=major] .category-text35{background:none!important;color:#f1cadc!important;-webkit-text-fill-color:#f1cadc!important;filter:none!important;position:relative;display:inline-block}
+body[data-view=list][data-category34=major] .category-text35.poly36-ready{color:transparent!important;-webkit-text-fill-color:transparent!important}
+.hd-card[data-material=major] .hd-surface{background:#d6a5a9!important;background-image:none!important}
+.poly36{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;image-rendering:pixelated;display:block}
+.line>.poly36{z-index:-1}
+.category-text35>.poly36{image-rendering:auto;filter:brightness(1.12)}
+.hd-surface>.poly36{border-radius:inherit;z-index:-1}
+
+body[data-theme=custom]:not([data-view=home]) nav #back34[hidden]{display:none!important}

@@ -33,7 +33,7 @@ function cloneVisible(original,kind){
  copy.classList.add('effect-copy35');if(kind==='light')copy.classList.add('reward-copy34');copy.setAttribute('aria-hidden','true');
  Object.assign(copy.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',position:'fixed'});
  // Freeze the exact material at the start; no missing canvas content in a clone.
- const poly=getComputedStyle(document.body).getPropertyValue('--poly35');if(poly)copy.style.setProperty('--poly35',poly);
+ const originals=original.querySelectorAll('canvas.poly36'),copies=copy.querySelectorAll('canvas.poly36');originals.forEach((c,i)=>{const dst=copies[i];if(dst){dst.width=c.width;dst.height=c.height;dst.getContext('2d')?.drawImage(c,0,0)}});
  root.classList.add('effect-running35','reward-running');root.append(copy);
  original.classList.add('effect-original35','reward-original34');
  return {copy,r};
@@ -96,17 +96,22 @@ function runEffect(original,kind,target,onCredit){
  return promise;
 }
 pixels=el=>runEffect(el,'burn',null,null);
-celebrate=async function(m,h){
- const original=root.querySelector('.mission'),counter=root.querySelector('.xp35'),history=s.history.filter(x=>x.date===day()),today=sum(history),start=today-h.xp,goal=s.settings.goal,doneCount=history.filter(x=>x.kind==='complete').length;
- const crossed=today>=goal&&start<goal&&s.goalCelebrated!==day();
- DeckUI35.scoreUpdate(root,start,goal,Math.max(0,doneCount-(h.kind==='complete'?1:0)));
+// Production reward presentation, callable with an isolated fictitious counter.
+async function rewardVisual({xp,start,today,goal,doneCount,kind,crossed,onCross}){
+ const original=root.querySelector('.mission'),counter=root.querySelector('.xp35');
+ DeckUI35.scoreUpdate(root,start,goal,Math.max(0,doneCount-(kind==='complete'?1:0)));
  if(s.settings.effects&&s.settings.ev){duck();soundtrack.volume=Math.min(1,s.settings.mv/100)*.12}
  const note=i=>{if(s.settings.effects&&s.settings.ev)audio().then(()=>tone(440*Math.pow(2,i/7),ac.currentTime,.12,s.settings.ev/100*.38,'triangle')).catch(()=>{})};
  try{
-  await runEffect(original,'light',counter,i=>{DeckUI35.scoreUpdate(root,start+Math.round(h.xp*i/6),goal,i===6?doneCount:undefined);note(i)});
+  await runEffect(original,'light',counter,i=>{DeckUI35.scoreUpdate(root,start+Math.round(xp*i/6),goal,i===6?doneCount:undefined);note(i)});
   DeckUI35.scoreUpdate(root,today,goal,doneCount);
-  if(crossed){s.goalCelebrated=day();save();if(s.settings.effects&&s.settings.ev)sound(75);if(counter&&DeckMotion.enabled()){counter.closest('.score35')?.classList.add('goal-flash17');await new Promise(r=>setTimeout(r,500))}}
- }finally{if(original?.isConnected)original.style.visibility='';afterReward(m)}
+  if(crossed){onCross?.();if(s.settings.effects&&s.settings.ev)sound(75);if(counter&&DeckMotion.enabled()){counter.closest('.score35')?.classList.add('goal-flash17');await new Promise(r=>setTimeout(r,500))}}
+ }finally{if(original?.isConnected)original.style.visibility=''}
+}
+celebrate=async function(m,h){
+ const history=s.history.filter(x=>x.date===day()),today=sum(history),start=today-h.xp,goal=s.settings.goal,doneCount=history.filter(x=>x.kind==='complete').length;
+ const crossed=today>=goal&&start<goal&&s.goalCelebrated!==day();
+ try{await rewardVisual({xp:h.xp,start,today,goal,doneCount,kind:h.kind,crossed,onCross:()=>{s.goalCelebrated=day();save()}})}finally{afterReward(m)}
 };
-window.DeckEffects35={rank,createLightMask,runEffect};
+window.DeckEffects35={rank,createLightMask,runEffect,rewardVisual};
 })();

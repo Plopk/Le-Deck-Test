@@ -32,3 +32,7 @@ Restent à valider : rendu iPhone, logo/icône, musique et volume, polychrome, u
 
 ## Bêta 35 — priorités restantes
 Les demandes validées sont intégrées dans le candidat : header/score provisoires, couleurs des commandes et retour bas, matières sur listes, shader B, or D, braises, création harmonisée, copie DOM commune pour dissolution et combustion. Validation artistique iPhone toujours obligatoire ; difficultés possibles sur Safari (masques alpha, shaders, performance et comportement du scroll). Musique Casino hypnotique et mixage conservés. Tous les chantiers antérieurs non explicitement traités demeurent ouverts. Ne pas publier sur le dépôt stable sans accord.
+
+## Après bêta 36
+- À valider : disparition du clignotement polychrome sur Safari physique (titre, lignes, grandes cartes), navigation basse, titre Braise, réglages compacts, création et carte de test isolée, nouvelles pistes. Vérifier la lisibilité et la durée des animations à l’usage.
+- Report explicite : choix de plusieurs fonds (C/D à approfondir), aucun changement de fond en 36. Annulation d’accomplissement accidentel à concevoir avec restauration des données, retour haptique (PWA/iPhone à vérifier), enrichissement ciblé des effets et sons à prototyper. Ne pas ajouter de recherche de mission ni sélection automatique. Pas de nouvelle hiérarchie visuelle globale. Les options de carte utiles et les champs historiques de titre/dictée restent à clarifier si nécessaire après usage.
