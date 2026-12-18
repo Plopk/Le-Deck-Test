@@ -1,0 +1,9 @@
+# Bêta 40 — candidate Test, 18 décembre 2026
+Base 39, dernière archive disponible. Critères avant livraison :
+- Les trois directions doivent être indépendantes des sept palettes et des cinq fonds (quatre fonds historiques et foyer), persistées sans migration du schéma missions. Les boutons conservent leurs rôles, grandes cartes et XP inchangés.
+- Créer : clic bref manuel, pression 360 ms pour dicter, relâchement arrête, annulation et refus sans carte fantôme. Interprétation locale avec confirmation et critères repliés, titre ivoire. Dictée système en repli.
+- Onze illustrations approuvées extraites des planches 2/3 (aucun remplacement d'asset antérieur). Contrôler bords et correspondance.
+- Jour à objectif atteint : bouton sur compteur. Le rituel V12 lit un instantané de l'historique du jour, agrège les crédits par mission, y compris les avancées explicitement nommées pour que le total visuel corresponde à l'XP journalier. Aucun crédit/suppression, données inchangées. Si une mission historique est absente, repli matière classique (historique 39 sans catégorie). Animation off : résumé fixe. Le retour après danse est volontaire. Bouton Passer. Volume musique/effets distincts.
+- Retour du lutin : cycle de dos 760 ms, dernier pied levé miroir (les deux sprites sources levaient le même pied), appuis phases 0/2, départ 3800 ms. Contrôle avant/après perceptif à faire.
+- Fond foyer : portrait et atlas V12 16 trames 100 ms, braises hautes, anciennes options conservées. Nouveau défaut foyer si aucune préférence enregistrée ; identité Gardien par défaut si non définie. Les trois traitements portent sur titre, panneaux, jauge et en-têtes ; ni carte ni disposition générale changée.
+- Tests Node et statiques, suite CI Chromium/WebKit plus cas dédiés, test physique iPhone. Pas de publication stable avant validation.

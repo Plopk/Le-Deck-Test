@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const key='deck-test-v2-beta16';
-test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(7);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 39');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
+test('Accueil, ressources, palettes et persistance',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await page.goto('/');await expect(page.locator('.category23')).toHaveCount(3);await page.screenshot({path:info.outputPath('accueil.png')});await page.locator('#options23').click();await expect(page.locator('.paletteChoice28')).toHaveCount(7);await expect(page.locator('#deck-version')).toHaveText('Deck Test — bêta 40');await expect(page.getByText('Thème de l’interface',{exact:true})).toHaveCount(0);await page.locator('[data-palette=balatroCasino]').click();await page.reload();await expect(page.locator('body')).toHaveAttribute('data-button-palette','balatroCasino');expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).settings.buttonPalette,key)).toBe('balatroCasino');expect(errors).toEqual([]);});
 test('Création, rechargement et grande carte',async({page},info)=>{await page.goto('/');await page.locator('#add').click();await expect(page.locator('.create27')).toBeVisible();await page.screenshot({path:info.outputPath('creation.png')});await page.locator('#quick').fill('Mission QA');await page.locator('#submit').click();await expect(page.locator('.mission[role=button]')).toBeVisible();await page.waitForTimeout(2000);await expect(page.locator('.mission[role=button]')).toBeVisible();await page.locator('.mission[role=button]').click();await expect(page.locator('.category23').first()).toBeVisible({timeout:10000});await page.reload();await page.locator('.category23').first().click();await page.locator('[data-card]').filter({hasText:'Mission QA'}).click();await expect(page.locator('.mission')).toBeVisible();await page.screenshot({path:info.outputPath('carte.png')});expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.some(m=>m.title.includes('Mission QA')),key)).toBeTruthy();});
 test('Cache et démarrage hors ligne',async({page})=>{
   const {spawn}=require('node:child_process');
@@ -154,12 +154,12 @@ test('Bêta 36 : critères automatiques et sélection exclusive',async({page},in
  await page.locator('.choices27 [data-value=permanent]').click();
  await expect(page.locator('.choices27 [aria-pressed=true]')).toHaveCount(1);
  await expect(page.locator('.choices27 [data-value=permanent]')).toHaveAttribute('aria-pressed','true');
- await page.locator('#effort').selectOption('Chiant');await expect(page.locator('#xp')).toHaveValue('200');
+ await page.locator('.criteria40 summary').click();await page.locator('#effort').selectOption('Chiant');await expect(page.locator('#xp')).toHaveValue('200');
  await page.screenshot({path:info.outputPath('creation36.png')});
  await page.locator('#submit').click();await page.locator('.mission[role=button]').click();
  expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.find(m=>m.title==='Récurrent QA')?.xp,key)).toBe(200);
  await page.locator('#add').click();await page.locator('#quick').fill('Chantier QA neuf');await page.locator('.choices27 [data-value=major]').click();
- await page.locator('#mode').selectOption('session');await page.locator('#effort').selectOption('Tranquille');await expect(page.locator('#xp')).toHaveValue('500');await expect(page.locator('#unit')).toHaveValue('100');await expect(page.locator('#unit')).toBeHidden();
+ await page.locator('.criteria40 summary').click();await page.locator('#mode').selectOption('session');await page.locator('#effort').selectOption('Tranquille');await expect(page.locator('#xp')).toHaveValue('500');await expect(page.locator('#unit')).toHaveValue('100');await expect(page.locator('#unit')).toBeHidden();
  await page.locator('#submit').click();await page.locator('.mission[role=button]').click();
  expect(await page.evaluate(k=>{const m=JSON.parse(localStorage.getItem(k)).missions.find(m=>m.title==='Chantier QA neuf');return [m?.xp,m?.unit,m?.mode]},key)).toEqual([500,100,'session']);
 });
@@ -191,10 +191,10 @@ test('Bêta 36 : conservation des données, audio et largeur réduite',async({pa
 });
 
 test('Bêta 37 : rubans, titre, préférence conservée et titres de listes',async({page},info)=>{
- await seed35(page);await expect(page.locator('body')).toHaveAttribute('data-home-bg37','ribbons');
+ await seed35(page);await expect(page.locator('body')).toHaveAttribute('data-home-bg37','hearth');
  await expect(page.locator('.title-flames37 i')).toHaveCount(12);await expect(page.locator('.shine37')).toBeVisible();
  expect(await page.locator('.title-flames37 i').first().evaluate(e=>getComputedStyle(e).animationName)).toBe('flames37');
- await page.screenshot({path:info.outputPath('rubans.png')});
+ await page.locator('#options23').click();await page.locator('#home-bg37').selectOption('ribbons');await page.locator('#back34').click();await page.screenshot({path:info.outputPath('rubans.png')});
  await page.locator('#options23').click();await page.locator('#home-bg37').selectOption('swirl');await page.locator('#back34').click();await expect(page.locator('body')).toHaveAttribute('data-home-bg37','swirl');
  await page.screenshot({path:info.outputPath('tourbillon.png')});await page.reload();await expect(page.locator('body')).toHaveAttribute('data-home-bg37','swirl');
  await page.locator('#options23').click();await page.locator('#home-bg37').selectOption('ribbons');await page.locator('#anim').uncheck();await page.locator('#back34').click();
@@ -246,7 +246,7 @@ test('Bêta 38 : synthèse audio réelle et respect du réglage effets',async({p
 test('Bêta 39 : échéance persistante, urgence et annulation',async({page},info)=>{
  await seed35(page);
  const tomorrow=await page.evaluate(()=>{let d=new Date();d.setDate(d.getDate()+1);return DeckDeadline39.localDay(d)});
- await page.locator('#add').click();await page.locator('#quick').fill('Échéance QA');await page.locator('#deadline39').fill(tomorrow);await page.locator('#submit').click();
+ await page.locator('#add').click();await page.locator('#quick').fill('Échéance QA');await page.locator('.criteria40 summary').click();await page.locator('#deadline39').fill(tomorrow);await page.locator('#submit').click();
  await expect(page.locator('#modal')).toHaveAttribute('data-forge38','ready',{timeout:10000});await page.locator('.mission[role=button]').click();
  await expect(page.locator('[data-group=classic]')).toHaveAttribute('data-urgency39','4');await page.reload();
  await page.locator('[data-group=classic]').click();const b=page.locator('[data-card]').filter({hasText:'Échéance QA'});await expect(b).toContainText('Échéance demain');await b.click();
@@ -273,4 +273,38 @@ test('Bêta 39 : annuler une récurrente et une étape',async({page})=>{
   await page.locator('#done').click();await expect(page.locator('.undo39 button')).toBeVisible({timeout:8000});await page.locator('.undo39 button').click();
   const after=await state();expect(after.missions).toEqual(before.missions);expect(after.history).toEqual(before.history);await page.locator('#back34').click();
  }
+});
+
+test('Bêta 40 : interface, palette et fond indépendants, dictée locale et sauvegarde',async({page},info)=>{
+ await seed35(page);await page.locator('#options23').click();
+ await page.locator('#interface40').selectOption('alchemy');await page.locator('#home-bg37').selectOption('hearth');
+ await page.locator('[data-palette=jade]').click();await page.reload();
+ await expect(page.locator('body')).toHaveAttribute('data-interface40','alchemy');
+ await expect(page.locator('body')).toHaveAttribute('data-button-palette','jade');
+ await expect(page.locator('body')).toHaveAttribute('data-home-bg37','hearth');
+ await page.screenshot({path:info.outputPath('beta40-accueil.png')});
+ await page.locator('#add').click();await expect(page.locator('.criteria40')).toBeVisible();
+ await page.locator('#quick').fill('Acheter un cadeau pour demain, classique, tranquille, urgent');
+ await expect(page.locator('#title')).toHaveValue('Acheter un cadeau');
+ await expect(page.locator('#effort')).toHaveValue('Tranquille');
+ await expect(page.locator('#urgent')).toBeChecked();
+ const expected=await page.evaluate(()=>DeckDictation40.parse('cadeau pour demain').deadline);
+ await expect(page.locator('#deadline39')).toHaveValue(expected);
+ await page.screenshot({path:info.outputPath('beta40-creation.png')});
+ await page.locator('#submit').click();await expect(page.locator('.mission[role=button]')).toBeVisible();
+ await expect.poll(()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).missions.filter(m=>m.title==='Acheter un cadeau').length,key)).toBe(1);
+});
+
+test('Bêta 40 : rituel avec vraies données sans crédit supplémentaire',async({page},info)=>{
+ const data=fixture();data.settings.anim=false;data.settings.music=false;data.settings.effects=false;data.settings.goal=100;
+ const today=new Date().toLocaleDateString('sv-SE');data.history=[{id:'qa-gold',title:'Mission récurrente QA',date:today,xp:150,kind:'complete',art:'dog',suit:'♦'}];
+ await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data))},{key,data});
+ await page.goto('/');await expect(page.locator('#ritual40')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>document.querySelector('#ritual-frame40')?.contentWindow.DeckRitual40?.ready()||false),{timeout:30000}).toBe(true);
+ const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ await page.locator('#ritual40').click();await expect(page.locator('#ritual-frame40')).toBeVisible();
+ const scene=page.frameLocator('#ritual-frame40');await expect(scene.locator('.total')).toHaveText('150 XP');
+ await page.screenshot({path:info.outputPath('beta40-rituel.png')});
+ await scene.locator('#returnRitual').click();await expect(page.locator('#ritual-frame40')).toBeHidden();
+ const after=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);expect(after).toEqual(before);
 });

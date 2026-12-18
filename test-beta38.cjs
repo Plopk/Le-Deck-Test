@@ -6,5 +6,5 @@ vm.runInContext(prefix+shape+';globalThis.f={level,front,poly}',q);
 assert.equal(q.f.level(50),0);assert.equal(q.f.level(100),1);assert.equal(q.f.level(1000),4);
 assert.equal(q.f.poly(0),'inset(100% 0 0)');assert.equal(q.f.poly(1),'none');assert(q.f.poly(.5).startsWith('polygon('));
 for(let x=0;x<=1;x+=.05)for(let p=0;p<=1;p+=.025){assert(q.f.front(p,x)>=0&&q.f.front(p,x)<=1);assert(q.f.front(p,x)<=q.f.front(Math.max(0,p-.025),x)+.015);}
-const sw=fs.readFileSync('sw.js','utf8');for(const f of ['beta38.js','beta38.css'])assert(sw.includes('./'+f));assert(sw.includes('deck-test-beta39'));
+const sw=fs.readFileSync('sw.js','utf8');for(const f of ['beta38.js','beta38.css'])assert(sw.includes('./'+f));assert(sw.includes('deck-test-beta40'));
 console.log('Bêta 38 : progression, richesse XP, cache OK (Node)');

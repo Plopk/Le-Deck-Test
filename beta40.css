@@ -1,0 +1,40 @@
+/* Independent appearance. Production card styles intentionally excluded. */
+body[data-interface40=casino]{--panel40:#242b2e;--border40:#657874;--accent40:#b4d7c3;--fill40:linear-gradient(90deg,#c29448,#f1d77a)}
+body[data-interface40=hearth]{--panel40:#2c211b;--border40:#a16c40;--accent40:#f0c897;--fill40:linear-gradient(90deg,#a64820,#ec9b3b,#fff1ad)}
+body[data-interface40=alchemy]{--panel40:#222439;--border40:#726b9e;--accent40:#b7caff;--fill40:linear-gradient(90deg,#6cb9cd,#a3a6ef,#f0cad8,#e8d18c)}
+body[data-interface40] #main .score35,body[data-interface40] header .score35,body[data-interface40] #main .settings-panel36{background:var(--panel40)!important;border-color:var(--border40)!important}
+body[data-interface40] #main .score35 .daily-track i,body[data-interface40] header .score35 .daily-track i{background:var(--fill40)!important}
+body[data-interface40=hearth] .todo-brand36{background:linear-gradient(145deg,#392318e6,#171312f0);border:2px solid #bd8c53;border-radius:10px;box-shadow:inset 0 0 0 3px #24160c,0 4px #160e0a;padding:8px 13px!important}
+body[data-interface40=alchemy] .todo-brand36{filter:drop-shadow(0 0 9px #ada7f0a0);border-bottom:2px solid #b5c5ee60}
+body[data-interface40=casino] .todo-brand36{border-bottom:1px solid #9abea05c}
+body[data-interface40] #main .line{border-top-color:var(--border40)!important;border-right-color:var(--border40)!important;border-bottom-color:var(--border40)!important}
+body[data-interface40=hearth] #main .category-banner{outline:1px solid #b68b53;outline-offset:-5px}
+body[data-interface40=alchemy] #main .category-banner{box-shadow:0 3px #17142a,0 0 10px #938bd43e!important}
+body[data-view=home][data-home-bg37=hearth] #bg27{display:none!important}
+#hearth40{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated;background:#110d13 url(ritual-room40.png) center/100% 100% no-repeat}
+#hearth40[hidden]{display:none}
+body[data-view=home][data-home-bg37=hearth]{background:#110d13 url(ritual-room40.png) center/100% 100% no-repeat fixed!important}
+body[data-view=home][data-home-bg37=hearth] #hearth40{z-index:0}
+body[data-view=home][data-home-bg37=hearth] header,body[data-view=home][data-home-bg37=hearth] #main,body[data-view=home][data-home-bg37=hearth] nav{position:relative;z-index:2}
+body[data-theme=custom][data-view=stats] .stats-tabs36 button{font-size:clamp(10px,2.9vw,13px)!important;letter-spacing:0!important;white-space:nowrap!important;padding:8px 1px!important}
+#modal .criteria40{margin:0!important;padding:10px!important;border:1px solid #69706b;border-radius:8px;background:#222d30!important;color:#fff}
+#modal .criteria40>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:800;line-height:1.35}
+#modal .form27 label:has(#title){color:#f3e7cc!important;font-weight:800}
+#modal #title{color:#2c261e!important;background:#f3e9d2!important;border:2px solid #bda677!important;min-height:50px!important;font-size:17px!important}
+#modal .dict-status40{font-size:12px;color:#ffe4a0;line-height:1.4;margin:3px 0}
+#add{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+#add[data-listening40]{background:#8c392b!important;outline:2px solid #ffc37a;outline-offset:-3px}
+#ritual40{width:100%;min-height:44px;margin-top:8px;background:#865029!important;color:#fff3ce!important;border:1px solid #e1b977!important}
+#ritual-frame40{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2000;background:#110d13;opacity:0;pointer-events:none}
+#ritual-frame40.active40{opacity:1;pointer-events:auto}
+#ritual-frame40[hidden]{display:none}
+#transition40{position:fixed;inset:0;width:100%;height:100%;z-index:2002;pointer-events:none;image-rendering:pixelated}
+#add:not([data-listening40])::after{content:"Maintenir pour dicter";display:block;font:600 10px/1.2 system-ui,sans-serif;opacity:.82;margin-top:3px}
+#add{min-height:60px!important}
+body[data-view=list][data-theme=custom] #main .category-banner{position:relative;isolation:isolate}
+body[data-view=list][data-theme=custom] #main .category-banner::before,body[data-view=list][data-theme=custom] #main .category-banner::after{content:"";position:absolute;width:14px;height:14px;opacity:.6;pointer-events:none;border-color:currentColor;border-style:solid;border-width:1px 1px 0 0;top:6px;right:6px;border-radius:0 3px 0 0}
+body[data-view=list][data-theme=custom] #main .category-banner::after{top:auto;right:auto;bottom:6px;left:6px;transform:rotate(180deg)}
+body[data-view=list][data-theme=custom][data-category34=permanent] #main .category-banner::before{background:#fffae5;box-shadow:0 0 6px #fff4bc;border:0;width:10px;height:10px;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:spark40 4.8s infinite}
+@keyframes spark40{0%,100%,17%{opacity:0}7%{opacity:1}12%{opacity:.5}}
+body:not(.motion-on) #main .category-banner::before{animation:none!important}
+@media(prefers-reduced-motion:reduce){#main .category-banner::before{animation:none!important}}
